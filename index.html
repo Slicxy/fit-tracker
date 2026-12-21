@@ -106,6 +106,23 @@ nav.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-
 .planbox .pl{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
 .planbox .pl b{font-family:var(--display);font-size:28px;line-height:1.1;text-transform:uppercase}
 .sr{position:absolute;left:-9999px}
+.ed input[type=text],.ed input[type=number],.ed select{font-family:"Google Sans",sans-serif;font-size:15px;font-weight:400;min-height:44px;margin-top:6px;padding:8px 12px}
+.ed-item{background:var(--card2);border-radius:16px;padding:10px 12px 12px;margin:10px 0}
+.ed-item input,.ed-item select{background:var(--card)}
+.ed-act{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}
+.mini{border:0;background:var(--card);color:var(--ink);min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer}
+.mini.bad{color:var(--bad)}
+.mini.armed{background:var(--bad);color:#fff;font-weight:700}
+.ed-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ed-grid2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.ed-prog{background:var(--card2);border-radius:16px;padding:4px 12px;margin:10px 0}
+.ed-prog summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
+.ed-prog summary::-webkit-details-marker{display:none}
+.ed-prog summary::after{content:"▾";color:var(--mute)}
+.ed-prog[open] summary::after{content:"▴"}
+.ed-prog summary b{flex:1}
+.ed-prog .hint{margin:0}
+.ed .btn{font-size:17px;min-height:48px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -119,7 +136,7 @@ nav.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-
 "use strict";
 
 /* ---------- config ---------- */
-var CHECKS=[
+var DEF_CHECKS=[
   {k:"sleep",  t:"นอนตรงเวลา",        s:"นอนก่อน 23:30 · ตื่นก่อน 8:00 (รวมวันหยุด)"},
   {k:"protein",t:"มื้อเช้ามีโปรตีน",   s:"ไข่ / นม / อกไก่ ไม่ใช่แค่แซนวิช"},
   {k:"lunch",  t:"ไม่ข้ามมื้อกลางวัน", s:"กินครบ 3 มื้อ"},
@@ -127,8 +144,7 @@ var CHECKS=[
   {k:"water",  t:"น้ำเปล่า 3 ลิตร",    s:"ขวด 1 ลิตร 3 ขวด"},
   {k:"steps",  t:"เดิน 8,000 ก้าว",    s:"ลุกจากโต๊ะทุกชั่วโมง"}
 ];
-var PASS=5;
-var PROGRAMS={
+var DEF_PROGRAMS={
   "Upper A":{note:"อก · หลัง · ไหล่ · แขน",ex:[
     {n:"Bench press",s:3,lo:8,hi:10},
     {n:"Lat pulldown",s:3,lo:8,hi:12},
@@ -167,8 +183,45 @@ var PROGRAMS={
     {n:"เดินเร็วบนลู่ชัน",s:1,kind:"min",tg:"30-40 นาที"}]},
   "พัก":{note:"พักเต็มวัน เดินเบาๆ ยืดเหยียด",ex:[]}
 };
-var PLANS=[""].concat(Object.keys(PROGRAMS));
-var SUGGEST=["พัก","Upper A","Lower A","เดินชัน / คาร์ดิโอ","Upper B","Lower B","Full body เบา"];
+var DEF_SUGGEST=["พัก","Upper A","Lower A","เดินชัน / คาร์ดิโอ","Upper B","Lower B","Full body เบา"];
+var DOW=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"];
+var CHECKS,PASS,PROGRAMS,PLANS,SUGGEST,CFG;
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function uid6(){return Math.random().toString(36).slice(2,8)}
+function defaultCfg(){
+  return {checks:clone(DEF_CHECKS),pass:5,suggest:DEF_SUGGEST.slice(),
+    programs:Object.keys(DEF_PROGRAMS).map(function(n){return {id:uid6(),name:n,note:DEF_PROGRAMS[n].note,ex:clone(DEF_PROGRAMS[n].ex)}})};
+}
+function str(v,d){return typeof v==="string"?v:d}
+function sanitizeCfg(c){
+  var def=defaultCfg();
+  if(!c||typeof c!=="object")return def;
+  var out={};
+  var ck=Array.isArray(c.checks)?c.checks.filter(function(x){return x&&typeof x.k==="string"&&x.k&&typeof x.t==="string"}).map(function(x){return {k:x.k,t:x.t,s:str(x.s,"")}}):[];
+  out.checks=ck.length?ck:def.checks;
+  var ps=Math.round(Number(c.pass));
+  out.pass=isFinite(ps)&&ps>=1?Math.min(ps,out.checks.length):Math.min(5,out.checks.length);
+  var seen={};
+  var pr=Array.isArray(c.programs)?c.programs.filter(function(x){return x&&typeof x.name==="string"&&x.name.trim()&&!seen[x.name]&&(seen[x.name]=1)}).map(function(x){
+    return {id:str(x.id,"")||uid6(),name:x.name,note:str(x.note,""),ex:(Array.isArray(x.ex)?x.ex:[]).filter(function(e){return e&&typeof e.n==="string"&&e.n.trim()}).map(function(e){
+      var o={n:e.n,s:Math.max(1,Math.round(Number(e.s))||1)};
+      if(e.kind==="sec"||e.kind==="min"){o.kind=e.kind;o.tg=str(e.tg,"")}
+      else{o.lo=Math.max(1,Math.round(Number(e.lo))||8);o.hi=Math.max(o.lo,Math.round(Number(e.hi))||o.lo)}
+      return o})};
+  }):null;
+  out.programs=pr||def.programs;
+  out.suggest=[];for(var i=0;i<7;i++)out.suggest.push(Array.isArray(c.suggest)&&typeof c.suggest[i]==="string"?c.suggest[i]:"");
+  return out;
+}
+function derive(){
+  CHECKS=CFG.checks;
+  PASS=Math.max(1,Math.min(CFG.pass,CHECKS.length));
+  PROGRAMS={};CFG.programs.forEach(function(p){PROGRAMS[p.name]={note:p.note,ex:p.ex}});
+  PLANS=[""].concat(CFG.programs.map(function(p){return p.name}));
+  SUGGEST=CFG.suggest;
+}
+function applyCfg(c){CFG=sanitizeCfg(c);derive();return CFG}
+applyCfg(null);
 var COMMON=["Squat","Barbell row","Incline bench press","Dumbbell curl","Leg raise","Cable fly","Dumbbell row","Elliptical"];
 var LS_KEY="fit-tracker-v1";
 
@@ -229,7 +282,7 @@ function touch(date){
 function flushAll(){Object.keys(timers).forEach(function(key){
   if(dirty[key]){clearTimeout(timers[key]);flush(key==="profile"?"profile":key.slice(2))}});}
 function payload(date){
-  if(date==="profile")return {goal:state.profile.goal,type:"profile"};
+  if(date==="profile")return {goal:state.profile.goal,cfg:clone(CFG),type:"profile"};
   var d=state.days[date];if(!d)return null;
   return {type:"day",date:d.date,checks:d.checks||{},weight:d.weight,waist:d.waist,note:d.note||"",plan:d.plan||"",workout:d.workout||[]};
 }
@@ -251,6 +304,7 @@ function saveLocal(){
 }
 function loadLocal(){
   try{var raw=localStorage.getItem(LS_KEY);if(raw){var o=JSON.parse(raw);state.days=o.days||{};state.profile=o.profile||state.profile}}catch(e){}
+  state.profile.cfg=applyCfg(state.profile.cfg);
 }
 function applySnapshot(snap){
   if(snap.metadata&&snap.metadata.fromCache&&!state.loaded)return;
@@ -259,11 +313,12 @@ function applySnapshot(snap){
     if(!s.exists)return;
     var id=s.id,d=s.data();
     if(d)d=JSON.parse(JSON.stringify(d)); /* snapshot data is frozen: work on a copy */
-    if(id==="profile"){if(!dirty.profile&&d&&typeof d.goal==="number")prof={goal:d.goal};return}
+    if(id==="profile"){if(!dirty.profile&&d&&typeof d.goal==="number")prof={goal:d.goal,cfg:d.cfg};return}
     if(id.indexOf("d-")===0&&d){days[id.slice(2)]={date:d.date||id.slice(2),checks:d.checks||{},weight:d.weight==null?null:d.weight,waist:d.waist==null?null:d.waist,note:d.note||"",plan:d.plan||"",workout:d.workout||[]}}
   });
   Object.keys(state.days).forEach(function(date){if(dirty["d-"+date])days[date]=state.days[date]});
   state.days=days;state.profile=prof;
+  if(!dirty.profile){prof.cfg=applyCfg(prof.cfg)}else{prof.cfg=CFG}
   if(!state.loaded){state.loaded=true;state.slow=false}
   safeRender();
 }
@@ -322,6 +377,7 @@ function render(){
   renderBanner();
   if(state.tab==="today")m.append(viewToday());
   else if(state.tab==="work")m.append(viewWork());
+  else if(state.tab==="edit")m.append(viewEdit());
   else m.append(viewProgress());
 }
 function renderBanner(skipMain){
@@ -346,7 +402,7 @@ function renderTop(){
 function go(n){state.date=addDays(state.date,n);render()}
 function renderTabs(){
   var t=el("#tabs");t.textContent="";
-  [["today","✅","วันนี้"],["work","🏋️","ซ้อม"],["prog","📈","ความคืบหน้า"]].forEach(function(x){
+  [["today","✅","วันนี้"],["work","🏋️","ซ้อม"],["prog","📈","ความคืบหน้า"],["edit","⚙️","ปรับแต่ง"]].forEach(function(x){
     t.append(h("button",{role:"tab","aria-selected":state.tab===x[0]?"true":"false",onclick:function(){state.tab=x[0];render();window.scrollTo(0,0)}},h("span",{},x[1]),x[2]));
   });
 }
@@ -361,7 +417,7 @@ function viewToday(){
   var plan0=(getDay(date)||{}).plan||"",pp0=planProgress(date,plan0);
   var sugT=SUGGEST[parse(date).getDay()];
   frag.append(h("section",{class:"card planbox"},h("h2",{},"ซ้อมวันนี้"),
-    h("div",{class:"pl"},h("b",{},plan0||("แนะนำ: "+sugT)),
+    h("div",{class:"pl"},h("b",{},plan0||(sugT?"แนะนำ: "+sugT:"ยังไม่เลือกโปรแกรม")),
       h("span",{class:"hint"},plan0?(pp0.total?pp0.done+"/"+pp0.total+" เซต · "+pp0.count+" ท่า":(PROGRAMS[plan0]?PROGRAMS[plan0].note:"")):(PROGRAMS[sugT]?PROGRAMS[sugT].note:""))),
     h("button",{class:"btn sec",onclick:function(){state.tab="work";render();window.scrollTo(0,0)}},plan0?"ไปหน้าซ้อม":"เลือกโปรแกรม")));
   function paintScore(){
@@ -378,7 +434,7 @@ function viewToday(){
     cb.addEventListener("change",function(){
       var x=ensureDay(date);x.checks[c.k]=cb.checked;touch(date);paintScore();
     });
-    list.append(h("label",{class:"chk"},cb,h("div",{},h("div",{class:"t"},c.t),h("div",{class:"s"},c.s))));
+    list.append(h("label",{class:"chk"},cb,h("div",{},h("div",{class:"t"},c.t||"(ไม่มีชื่อ)"),h("div",{class:"s"},c.s))));
   });
   frag.append(list);
   paintScore();
@@ -426,7 +482,7 @@ function specOf(name){
 }
 function kindOf(name){var s=specOf(name);return s&&s.kind?s.kind:"reps"}
 function fmtSet(s,kind){return kind==="min"?s.r+" นาที":kind==="sec"?s.r+" วิ":s.w+" × "+s.r}
-function targetText(sp){return sp.tg?sp.tg:sp.s+" × "+sp.lo+"-"+sp.hi}
+function targetText(sp){return sp.tg?sp.tg:(sp.lo?sp.s+" × "+sp.lo+"-"+(sp.hi||sp.lo):sp.s+" เซต")}
 function entryOf(date,name){
   var w=(getDay(date)||{}).workout||[],k=name.toLowerCase(),f=null;
   w.forEach(function(e){if(e.ex.toLowerCase()===k)f=e});return f;
@@ -496,14 +552,17 @@ function viewWork(){
   var dow=parse(date).getDay(),sug=SUGGEST[dow];
 
   var sel=h("select",{id:"plan","aria-label":"โปรแกรมวันนี้",disabled:!canEdit()});
-  PLANS.forEach(function(p){sel.append(h("option",{value:p},p||"— เลือกโปรแกรม —"))});
+  var plansHere=PLANS.slice();if(d.plan&&plansHere.indexOf(d.plan)<0)plansHere.push(d.plan);
+  plansHere.forEach(function(p){sel.append(h("option",{value:p},p||"— เลือกโปรแกรม —"))});
   sel.value=d.plan||"";
   sel.addEventListener("change",function(){var x=ensureDay(date);x.plan=sel.value;touch(date);render()});
   var head=h("section",{class:"card"},h("h2",{},"โปรแกรมวันนี้"),sel);
   var plan=d.plan||"";
   if(!plan){
-    head.append(h("p",{class:"hint"},"แนะนำสำหรับวัน"+parse(date).toLocaleDateString("th-TH",{weekday:"long"})+": "+sug),
-      h("div",{style:"margin-top:10px"},h("button",{class:"btn",disabled:!canEdit(),onclick:function(){var x=ensureDay(date);x.plan=sug;touch(date);render()}},"เริ่ม "+sug)));
+    if(sug&&PROGRAMS[sug]){
+      head.append(h("p",{class:"hint"},"แนะนำสำหรับวัน"+parse(date).toLocaleDateString("th-TH",{weekday:"long"})+": "+sug),
+        h("div",{style:"margin-top:10px"},h("button",{class:"btn",disabled:!canEdit(),onclick:function(){var x=ensureDay(date);x.plan=sug;touch(date);render()}},"เริ่ม "+sug)));
+    }else head.append(h("p",{class:"hint"},"เลือกโปรแกรมด้านบน หรือตั้งตารางประจำสัปดาห์ที่แท็บ “ปรับแต่ง”"));
   }else{
     head.append(h("p",{class:"hint"},PROGRAMS[plan]?PROGRAMS[plan].note:""));
   }
@@ -608,11 +667,11 @@ function viewProgress(){
   var grid=h("div",{class:"grid14"}),tdy=today();
   for(var i=13;i>=0;i--){
     var ds=addDays(tdy,-i),s=score(state.days[ds]);
-    var c=s>=PASS?"s3":s>=3?"s2":s>=1?"s1":"";
+    var c=s>=PASS?"s3":s>=Math.ceil(CHECKS.length/2)?"s2":s>=1?"s1":"";
     grid.append(h("div",{class:"cell "+c+(i===0?" now":""),title:ds},""+parse(ds).getDate()));
   }
   frag.append(h("section",{class:"card"},h("h2",{},"14 วันล่าสุด"),grid,
-    h("p",{class:"hint"},"เขียวเข้ม = ผ่าน (≥"+PASS+"/6) · เขียวอ่อน 3-4 · เหลือง 1-2 · เทา ไม่ได้ทำ"),
+    h("p",{class:"hint"},"เขียวเข้ม = ผ่าน (≥"+PASS+"/"+CHECKS.length+") · เขียวอ่อน = เกินครึ่ง · เหลือง = น้อยกว่านั้น · เทา ไม่ได้ทำ"),
     h("p",{class:"hint"},"สตรีคปัจจุบัน "+streak()+" วัน")));
 
   var gi=h("input",{type:"number",inputmode:"decimal",step:"0.5",id:"goal",disabled:!canEdit()});
@@ -625,13 +684,141 @@ function viewProgress(){
 }
 function tile(label,val,unit){return h("div",{class:"tile"},h("small",{},label),h("b",{},""+val),unit?h("em",{},unit):null)}
 
+/* ----- edit (customise checklist / programs) ----- */
+var openProg={};
+function commit(){state.profile.cfg=CFG;derive();touch("profile")}
+function mini(label,aria,fn,dis){return h("button",{class:"mini","aria-label":aria,disabled:!!dis||!canEdit(),onclick:fn},label)}
+function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;commit();render()}
+function armBtn(label,armed,aria,fn){
+  var b=h("button",{class:"mini bad","aria-label":aria,disabled:!canEdit()},label),t=null;
+  b.addEventListener("click",function(){
+    if(t){clearTimeout(t);t=null;fn();return}
+    b.textContent=armed;b.classList.add("armed");
+    t=setTimeout(function(){t=null;b.textContent=label;b.classList.remove("armed")},3000);
+  });
+  return b;
+}
+function tin(val,ph,aria,fn,evt){
+  var i=h("input",{type:"text",value:val,placeholder:ph,"aria-label":aria,disabled:!canEdit()});
+  i.addEventListener(evt||"input",function(){fn(i)});return i;
+}
+function nin(val,aria,fn){
+  var i=h("input",{type:"number",inputmode:"numeric",min:1,value:val,"aria-label":aria,disabled:!canEdit()});
+  i.addEventListener("input",function(){var v=num(i.value);if(v==null||v<1)return;fn(Math.round(v))});return i;
+}
+function lab(t,inp){return h("label",{class:"f"},t,inp)}
+function renameProgram(p,inp){
+  var v=inp.value.trim(),old=p.name;
+  if(!v||CFG.programs.some(function(q){return q!==p&&q.name===v})){inp.value=old;return}
+  if(v===old)return;
+  p.name=v;
+  CFG.suggest=CFG.suggest.map(function(x){return x===old?v:x});
+  Object.keys(state.days).forEach(function(d){if(state.days[d].plan===old){state.days[d].plan=v;touch(d)}});
+  commit();render();
+}
+function exEditor(p,e,ei){
+  var kind=e.kind||"reps";
+  var typ=h("select",{"aria-label":"ชนิดท่า",disabled:!canEdit()},
+    h("option",{value:"reps"},"ครั้ง × น้ำหนัก"),h("option",{value:"sec"},"จับเวลา (วินาที)"),h("option",{value:"min"},"จับเวลา (นาที)"));
+  typ.value=kind;
+  typ.addEventListener("change",function(){
+    if(typ.value==="reps"){delete e.kind;delete e.tg;e.lo=e.lo||8;e.hi=e.hi||12}
+    else{e.kind=typ.value;delete e.lo;delete e.hi;e.tg=e.tg||""}
+    commit();render();
+  });
+  var body;
+  if(kind==="reps"){
+    body=h("div",{class:"ed-grid3"},
+      lab("เซต",nin(e.s,"จำนวนเซต "+e.n,function(v){e.s=v;commit()})),
+      lab("ครั้งต่ำสุด",nin(e.lo,"ครั้งต่ำสุด "+e.n,function(v){e.lo=v;if(e.hi<v)e.hi=v;commit()})),
+      lab("ครั้งสูงสุด",nin(e.hi,"ครั้งสูงสุด "+e.n,function(v){e.hi=Math.max(v,e.lo);commit()})));
+  }else{
+    body=h("div",{class:"ed-grid2"},
+      lab("เซต",nin(e.s,"จำนวนเซต "+e.n,function(v){e.s=v;commit()})),
+      lab("เป้าหมาย",tin(e.tg||"","เช่น 30-45 วินาที","เป้าหมาย "+e.n,function(x){e.tg=x.value;commit()})));
+  }
+  return h("div",{class:"ed-item"},
+    tin(e.n,"ชื่อท่า","ชื่อท่าที่ "+(ei+1),function(x){if(x.value.trim()){e.n=x.value.trim();commit()}}),
+    h("div",{style:"margin-top:6px"},typ),
+    h("div",{style:"margin-top:2px"},body),
+    h("div",{class:"ed-act"},
+      mini("▲","ย้ายท่าขึ้น",function(){move(p.ex,ei,-1)},ei===0),
+      mini("▼","ย้ายท่าลง",function(){move(p.ex,ei,1)},ei===p.ex.length-1),
+      armBtn("ลบท่า","ลบจริง?","ลบท่า "+e.n,function(){p.ex.splice(ei,1);commit();render()})));
+}
+function viewEdit(){
+  var frag=document.createDocumentFragment();
+  /* checklist */
+  var cs=h("section",{class:"card ed"},h("h2",{},"เช็กลิสต์ประจำวัน"));
+  CFG.checks.forEach(function(c,i){
+    cs.append(h("div",{class:"ed-item"},
+      tin(c.t,"ชื่อข้อ","ชื่อข้อที่ "+(i+1),function(x){c.t=x.value;commit()}),
+      tin(c.s,"คำอธิบายสั้นๆ (ไม่บังคับ)","คำอธิบายข้อที่ "+(i+1),function(x){c.s=x.value;commit()}),
+      h("div",{class:"ed-act"},
+        mini("▲","ย้ายข้อขึ้น",function(){move(CFG.checks,i,-1)},i===0),
+        mini("▼","ย้ายข้อลง",function(){move(CFG.checks,i,1)},i===CFG.checks.length-1),
+        armBtn("ลบ","ลบจริง?","ลบข้อ "+c.t,function(){
+          if(CFG.checks.length<=1)return;
+          CFG.checks.splice(i,1);CFG.pass=Math.min(CFG.pass,CFG.checks.length);commit();render();
+        }))));
+  });
+  var passSel=h("select",{"aria-label":"ต้องทำกี่ข้อถึงจะผ่านวัน",disabled:!canEdit()});
+  for(var n=1;n<=CFG.checks.length;n++)passSel.append(h("option",{value:n},n+" จาก "+CFG.checks.length+" ข้อ"));
+  passSel.value=PASS;
+  passSel.addEventListener("change",function(){CFG.pass=Number(passSel.value);commit()});
+  cs.append(h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){CFG.checks.push({k:"c"+uid6(),t:"ข้อใหม่",s:""});commit();render()}},"+ เพิ่มข้อ"),
+    lab("ผ่านวันเมื่อทำได้อย่างน้อย",passSel),
+    h("p",{class:"hint"},"ลบข้อแล้วข้อมูลเก่าไม่หาย แต่จะไม่ถูกนับคะแนนอีก"));
+  frag.append(cs);
+  /* weekly schedule */
+  var ws=h("section",{class:"card ed"},h("h2",{},"ตารางประจำสัปดาห์"),h("p",{class:"hint"},"โปรแกรมที่แนะนำในแต่ละวัน"));
+  [1,2,3,4,5,6,0].forEach(function(dw){
+    var sel=h("select",{"aria-label":"โปรแกรมวัน"+DOW[dw],disabled:!canEdit()},h("option",{value:""},"— ไม่แนะนำ —"));
+    CFG.programs.forEach(function(p){sel.append(h("option",{value:p.name},p.name))});
+    sel.value=CFG.suggest[dw];
+    if(sel.value!==CFG.suggest[dw])sel.value="";
+    sel.addEventListener("change",function(){CFG.suggest[dw]=sel.value;commit()});
+    ws.append(lab(DOW[dw],sel));
+  });
+  frag.append(ws);
+  /* programs */
+  var ps=h("section",{class:"card ed"},h("h2",{},"โปรแกรมซ้อม"));
+  CFG.programs.forEach(function(p,pi){
+    var det=h("details",{class:"ed-prog"});
+    if(openProg[p.id])det.open=true;
+    det.addEventListener("toggle",function(){openProg[p.id]=det.open});
+    det.append(h("summary",{},h("b",{},p.name),h("span",{class:"hint"},p.ex.length+" ท่า")),
+      lab("ชื่อโปรแกรม",tin(p.name,"ชื่อโปรแกรม","ชื่อโปรแกรม",function(x){renameProgram(p,x)},"change")),
+      lab("โน้ต",tin(p.note,"เช่น อก · หลัง · ไหล่","โน้ตโปรแกรม "+p.name,function(x){p.note=x.value;commit()})));
+    p.ex.forEach(function(e,ei){det.append(exEditor(p,e,ei))});
+    det.append(h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){p.ex.push({n:"ท่าใหม่",s:3,lo:8,hi:12});openProg[p.id]=true;commit();render()}},"+ เพิ่มท่า"),
+      h("div",{class:"ed-act"},
+        mini("▲","ย้ายโปรแกรมขึ้น",function(){move(CFG.programs,pi,-1)},pi===0),
+        mini("▼","ย้ายโปรแกรมลง",function(){move(CFG.programs,pi,1)},pi===CFG.programs.length-1),
+        armBtn("ลบโปรแกรม","ลบจริง?","ลบโปรแกรม "+p.name,function(){
+          CFG.programs.splice(pi,1);CFG.suggest=CFG.suggest.map(function(x){return x===p.name?"":x});commit();render();
+        })));
+    ps.append(det);
+  });
+  ps.append(h("button",{class:"btn",disabled:!canEdit(),onclick:function(){
+    var n=1,name;do{name="โปรแกรมใหม่ "+n++}while(CFG.programs.some(function(q){return q.name===name}));
+    var np={id:uid6(),name:name,note:"",ex:[]};CFG.programs.push(np);openProg[np.id]=true;commit();render();
+  }},"+ สร้างโปรแกรมใหม่"),
+    h("p",{class:"hint"},"เปลี่ยนชื่อท่า = ประวัติ “ครั้งก่อน” ของท่านั้นจะไม่ตามไปด้วย · ลบโปรแกรมแล้วบันทึกซ้อมเก่ายังอยู่"));
+  frag.append(ps);
+  frag.append(h("section",{class:"card ed"},h("h2",{},"รีเซ็ต"),
+    h("p",{class:"hint"},"คืนเช็กลิสต์ โปรแกรม และตารางเป็นค่าเริ่มต้น (ข้อมูลที่บันทึกไว้ไม่หาย)"),
+    h("div",{class:"ed-act"},armBtn("รีเซ็ตค่าเริ่มต้น","กดอีกครั้งเพื่อยืนยัน","รีเซ็ตเป็นค่าเริ่มต้น",function(){applyCfg(null);state.profile.cfg=CFG;touch("profile");render()}))));
+  return frag;
+}
+
 /* ----- export ----- */
 function exportText(){
   var lines=["# Fit Tracker export "+today()+" | goal "+state.profile.goal+" kg","# date | checks | weight | waist(in) | plan | workout | note"];
   sortedDates().forEach(function(d){
     var x=state.days[d];
     var wk=(x.workout||[]).map(function(e){return e.ex+": "+e.sets.map(function(s){return s.w+"x"+s.r}).join(",")}).join("; ");
-    lines.push([d,score(x)+"/6",x.weight==null?"":x.weight,x.waist==null?"":x.waist,x.plan||"",wk,(x.note||"").replace(/\s+/g," ")].join(" | "));
+    lines.push([d,score(x)+"/"+CHECKS.length,x.weight==null?"":x.weight,x.waist==null?"":x.waist,x.plan||"",wk,(x.note||"").replace(/\s+/g," ")].join(" | "));
   });
   return lines.join("\n");
 }
