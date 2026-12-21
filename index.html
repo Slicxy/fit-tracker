@@ -185,12 +185,46 @@ var DEF_PROGRAMS={
 };
 var DEF_SUGGEST=["พัก","Upper A","Lower A","เดินชัน / คาร์ดิโอ","Upper B","Lower B","Full body เบา"];
 var DOW=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์"];
+var LANG_KEY="fit-tracker-lang";
+var lang="th";
+try{var _l=localStorage.getItem(LANG_KEY);if(_l==="en"||_l==="th")lang=_l}catch(e){}
+var EN_UI={"บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง": "Could not save. Please try again.", "เชื่อมต่อฐานข้อมูลไม่ได้": "Could not connect to the database", "ยังเชื่อมต่อไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วรอสักครู่": "Still not connected. Check your internet and wait a moment.", "กำลังโหลดข้อมูล…": "Loading data…", "ข้อมูลเก็บในเครื่องนี้เท่านั้น (ล้างข้อมูลเบราว์เซอร์แล้วจะหาย ใช้ปุ่มส่งออกในแท็บความคืบหน้าเพื่อสำรองไว้)": "Data is stored on this device only (clearing browser data erases it — use Export in the Progress tab to back up).", "วันก่อนหน้า": "Previous day", "วันนี้": "Today", "วันถัดไป": "Next day", "ซ้อม": "Workout", "ความคืบหน้า": "Progress", "ปรับแต่ง": "Customize", "ซ้อมวันนี้": "Today's workout", "แนะนำ: ": "Suggested: ", "ยังไม่เลือกโปรแกรม": "No program chosen", " เซต · ": " sets · ", " ท่า": " exercises", "ไปหน้าซ้อม": "Go to workout", "เลือกโปรแกรม": "Choose program", "ผ่านวันนี้ ✔": "Day passed ✔", "ยังไม่ผ่าน (ต้อง ": "Not passed (need ", " จาก ": " of ", "สตรีค ": "Streak ", " วัน · 7 วันล่าสุดผ่าน ": " days · last 7 days passed ", "เช็กลิสต์": "Checklist", "(ไม่มีชื่อ)": "(untitled)", "เช่น วันนี้กินอะไรพลาด / รู้สึกอย่างไร": "e.g. what went off-plan today / how you feel", "ตัวเลขร่างกาย (ตอนเช้า หลังเข้าห้องน้ำ)": "Body numbers (morning, after the bathroom)", "น้ำหนัก (กก.)": "Weight (kg)", "รอบเอว (นิ้ว)": "Waist (in)", "ดูแนวโน้มเฉลี่ย 7 วัน อย่าตัดสินจากตัวเลขรายวัน": "Watch the 7-day average trend, not the daily number.", "บันทึกสั้นๆ": "Quick note", " นาที": " min", " วิ": " sec", " เซต": " sets", "น้ำหนัก กก. ": "Weight kg ", "กก.": "kg", "นาที ": "Minutes ", "วินาที ": "Seconds ", "จำนวนเซต ": "Number of sets ", "จำนวนครั้ง ": "Reps ", "นาที": "min", "วินาที": "sec", "ครั้ง": "reps", "เพิ่มเซต ": "Add set ", "+ เซต": "+ Set", "ลบเซต ": "Delete set ", " ของ ": " of ", "ครั้งก่อน (": "Last time (", " → ครบ ": " → hit ", " ครั้งทุกเซต ลองเพิ่มน้ำหนักอีก 2.5 กก.": " reps on every set, try adding 2.5 kg", "ยังไม่เคยบันทึกท่านี้ เริ่มเบาๆ ให้เหลือแรง 2-3 ครั้ง": "No history for this exercise yet. Start light and leave 2-3 reps in the tank.", "ท่าเสริม": "Extra exercise", "เป้าหมาย ": "Target ", "โปรแกรมวันนี้": "Today's program", "— เลือกโปรแกรม —": "— Choose a program —", "แนะนำสำหรับ": "Suggested for ", "เริ่ม ": "Start ", "เลือกโปรแกรมด้านบน หรือตั้งตารางประจำสัปดาห์ที่แท็บ “ปรับแต่ง”": "Pick a program above, or set a weekly schedule in the “Customize” tab.", "ทำแล้ว ": "Done ", " เซตทั้งหมด · ปริมาณ ": " sets in total · volume ", " กก.": " kg", " 🔥 ครบโปรแกรม": " 🔥 program complete", " เซต · ปริมาณ ": " sets · volume ", "อุ่นเครื่อง 5-8 นาที (เดินชัน/จักรยาน) แล้วทำเซตเบาของท่าแรก 1 เซตก่อนเริ่มจริง": "Warm up 5-8 min (incline walk / bike), then do 1 light set of the first exercise before starting.", "พิมพ์ชื่อท่า เช่น Squat": "Type an exercise, e.g. Squat", "เพิ่มท่าเสริม": "Add extra exercise", "ชื่อท่า": "Exercise name", "+ เพิ่มท่า": "+ Add exercise", "กราฟน้ำหนัก": "Weight chart", "เป้า ": "Goal ", "น้ำหนัก": "Weight", "เฉลี่ย 7 วัน": "7-day average", "เหลืออีก": "To go", "ลดแล้ว": "Lost so far", "ต่อสัปดาห์": "Per week", "ความคืบหน้าสู่เป้า ": "Progress to goal ", "% · เริ่มที่ ": "% · started at ", "ใส่น้ำหนักอย่างน้อย 2 วัน เพื่อดูกราฟ": "Log weight on at least 2 days to see the chart", "รอบเอวล่าสุด ": "Latest waist ", " นิ้ว (": " in (", " จากครั้งแรก ": " since first entry ", "เส้นเขียว = ค่าเฉลี่ย 7 วัน · จุดเทา = น้ำหนักรายวัน": "Green line = 7-day average · grey dots = daily weight", "ความคืบหน้าสู่เป้า 0% · ยังไม่มีข้อมูลน้ำหนัก ใส่ที่แท็บ “วันนี้”": "Progress to goal 0% · no weight data yet — add it in the “Today” tab", "14 วันล่าสุด": "Last 14 days", "เขียวเข้ม = ผ่าน (≥": "Dark green = passed (≥", ") · เขียวอ่อน = เกินครึ่ง · เหลือง = น้อยกว่านั้น · เทา ไม่ได้ทำ": ") · light green = over half · yellow = less · grey = none", "สตรีคปัจจุบัน ": "Current streak ", " วัน": " days", "ตั้งค่า": "Settings", "น้ำหนักเป้าหมาย (กก.)": "Goal weight (kg)", "ส่งออกข้อมูลให้เทรนเนอร์": "Export data for your trainer", "ชนิดท่า": "Exercise type", "ครั้ง × น้ำหนัก": "Reps × weight", "จับเวลา (วินาที)": "Timed (seconds)", "จับเวลา (นาที)": "Timed (minutes)", "เซต": "Sets", "ครั้งต่ำสุด": "Min reps", "ครั้งต่ำสุด ": "Min reps ", "ครั้งสูงสุด": "Max reps", "ครั้งสูงสุด ": "Max reps ", "เป้าหมาย": "Target", "เช่น 30-45 วินาที": "e.g. 30-45 sec", "ชื่อท่าที่ ": "Exercise name #", "ย้ายท่าขึ้น": "Move exercise up", "ย้ายท่าลง": "Move exercise down", "ลบท่า": "Delete exercise", "ลบจริง?": "Really delete?", "ลบท่า ": "Delete exercise ", "เช็กลิสต์ประจำวัน": "Daily checklist", "ชื่อข้อ": "Item name", "ชื่อข้อที่ ": "Item name #", "คำอธิบายสั้นๆ (ไม่บังคับ)": "Short description (optional)", "คำอธิบายข้อที่ ": "Description #", "ย้ายข้อขึ้น": "Move item up", "ย้ายข้อลง": "Move item down", "ลบ": "Delete", "ลบข้อ ": "Delete item ", "ต้องทำกี่ข้อถึงจะผ่านวัน": "Items needed to pass the day", " ข้อ": " items", "ข้อใหม่": "New item", "+ เพิ่มข้อ": "+ Add item", "ผ่านวันเมื่อทำได้อย่างน้อย": "Day passes when at least", "ลบข้อแล้วข้อมูลเก่าไม่หาย แต่จะไม่ถูกนับคะแนนอีก": "Deleting an item keeps old data but it no longer counts toward the score.", "ตารางประจำสัปดาห์": "Weekly schedule", "โปรแกรมที่แนะนำในแต่ละวัน": "Suggested program for each day", "โปรแกรมวัน": "Program for ", "— ไม่แนะนำ —": "— None —", "โปรแกรมซ้อม": "Workout programs", "ชื่อโปรแกรม": "Program name", "โน้ต": "Note", "เช่น อก · หลัง · ไหล่": "e.g. chest · back · shoulders", "โน้ตโปรแกรม ": "Program note ", "ท่าใหม่": "New exercise", "ย้ายโปรแกรมขึ้น": "Move program up", "ย้ายโปรแกรมลง": "Move program down", "ลบโปรแกรม": "Delete program", "ลบโปรแกรม ": "Delete program ", "โปรแกรมใหม่ ": "New program ", "+ สร้างโปรแกรมใหม่": "+ New program", "เปลี่ยนชื่อท่า = ประวัติ “ครั้งก่อน” ของท่านั้นจะไม่ตามไปด้วย · ลบโปรแกรมแล้วบันทึกซ้อมเก่ายังอยู่": "Renaming an exercise drops its “last time” history · deleting a program keeps old workout logs.", "รีเซ็ต": "Reset", "คืนเช็กลิสต์ โปรแกรม และตารางเป็นค่าเริ่มต้น (ข้อมูลที่บันทึกไว้ไม่หาย)": "Restore the checklist, programs and schedule to defaults (your logged data is kept).", "รีเซ็ตค่าเริ่มต้น": "Reset to defaults", "กดอีกครั้งเพื่อยืนยัน": "Tap again to confirm", "รีเซ็ตเป็นค่าเริ่มต้น": "Reset to defaults", "ข้อมูลที่ส่งออก": "Exported data", "กดคัดลอก แล้ววางในแชทกับเทรนเนอร์": "Tap Copy, then paste it into the chat with your trainer", "ส่งออกข้อมูล": "Export data", "คัดลอกแล้ว ✔": "Copied ✔", "คัดลอกอัตโนมัติไม่ได้ เลือกข้อความแล้วกดคัดลอกเอง": "Auto-copy failed — select the text and copy it yourself", "เลือกข้อความแล้วกดคัดลอกเอง": "Select the text and copy it yourself", "คัดลอก": "Copy", "ปิด": "Close", "เมนูหลัก": "Main menu", "รีเซ็ตเซตของ ": "Reset sets of ", "อาทิตย์": "Sunday", "จันทร์": "Monday", "อังคาร": "Tuesday", "พุธ": "Wednesday", "พฤหัส": "Thursday", "ศุกร์": "Friday", "เสาร์": "Saturday"};
+function T(k){return lang==="en"&&EN_UI[k]!==undefined?EN_UI[k]:k}
+function LOC(){return lang==="en"?"en-GB":"th-TH"}
+var EN_CHECKS={
+  sleep:["Sleep on schedule","In bed before 23:30 · up before 8:00 (weekends too)"],
+  protein:["Protein at breakfast","Eggs / milk / chicken breast, not just a sandwich"],
+  lunch:["Don't skip lunch","Eat all 3 meals"],
+  nosugar:["No sugary drinks","Coke Zero is fine · milk tea max 1 cup/week"],
+  water:["Water 3 liters","Three 1-liter bottles"],
+  steps:["Walk 8,000 steps","Get up from your desk every hour"]};
+var EN_PROG={
+  "Upper A":["Upper A","Chest · back · shoulders · arms"],
+  "Lower A":["Lower A","Legs · glutes (quad focus)"],
+  "Upper B":["Upper B","Upper chest · back · side delts · arms"],
+  "Lower B":["Lower B","Legs · glutes (hamstring / glute focus)"],
+  "Full body เบา":["Full body light","Light session for recovery (leave 3-4 reps in the tank)"],
+  "เดินชัน / คาร์ดิโอ":["Incline walk / cardio","No running or jumping — use the incline treadmill or bike"],
+  "พัก":["Rest","Full rest day: easy walk, stretching"]};
 var CHECKS,PASS,PROGRAMS,PLANS,SUGGEST,CFG;
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function uid6(){return Math.random().toString(36).slice(2,8)}
-function defaultCfg(){
-  return {checks:clone(DEF_CHECKS),pass:5,suggest:DEF_SUGGEST.slice(),
+function defaultCfg(l){
+  l=l||lang;
+  var cfg={checks:clone(DEF_CHECKS),pass:5,suggest:DEF_SUGGEST.slice(),
     programs:Object.keys(DEF_PROGRAMS).map(function(n){return {id:uid6(),name:n,note:DEF_PROGRAMS[n].note,ex:clone(DEF_PROGRAMS[n].ex)}})};
+  if(l==="en"){
+    cfg.checks.forEach(function(c){var t=EN_CHECKS[c.k];if(t){c.t=t[0];c.s=t[1]}});
+    cfg.suggest=cfg.suggest.map(function(n){return EN_PROG[n]?EN_PROG[n][0]:n});
+    cfg.programs.forEach(function(p){
+      var t=EN_PROG[p.name];if(t){p.name=t[0];p.note=t[1]}
+      p.ex.forEach(function(e){
+        if(e.tg)e.tg=e.tg.replace("วินาที","sec").replace("นาที","min");
+        if(e.n==="เดินเร็วบนลู่ชัน")e.n="Incline brisk walk";
+      });
+    });
+  }
+  return cfg;
 }
 function str(v,d){return typeof v==="string"?v:d}
 function sanitizeCfg(c){
@@ -248,8 +282,8 @@ function parse(s){var a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[2
 function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ymd(d)}
 function dayNum(s){var a=s.split("-").map(Number);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/86400000)}
 function today(){return ymd(new Date())}
-function fmtDate(s){return parse(s).toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short"})}
-function fmtShort(s){return parse(s).toLocaleDateString("th-TH",{day:"numeric",month:"short"})}
+function fmtDate(s){return parse(s).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"})}
+function fmtShort(s){return parse(s).toLocaleDateString(LOC(),{day:"numeric",month:"short"})}
 function num(v){var x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:null}
 function r1(x){return Math.round(x*10)/10}
 function el(sel){return document.querySelector(sel)}
@@ -282,7 +316,7 @@ function touch(date){
 function flushAll(){Object.keys(timers).forEach(function(key){
   if(dirty[key]){clearTimeout(timers[key]);flush(key==="profile"?"profile":key.slice(2))}});}
 function payload(date){
-  if(date==="profile")return {goal:state.profile.goal,cfg:clone(CFG),type:"profile"};
+  if(date==="profile")return {goal:state.profile.goal,cfg:clone(CFG),lang:lang,type:"profile"};
   var d=state.days[date];if(!d)return null;
   return {type:"day",date:d.date,checks:d.checks||{},weight:d.weight,waist:d.waist,note:d.note||"",plan:d.plan||"",workout:d.workout||[]};
 }
@@ -295,7 +329,7 @@ function flush(date){
   }).then(function(){
     if(edits[key]===v)delete dirty[key];
   }).catch(function(){
-    state.warn="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง";
+    state.warn=T("บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง");
     renderBanner();
   });
 }
@@ -304,6 +338,7 @@ function saveLocal(){
 }
 function loadLocal(){
   try{var raw=localStorage.getItem(LS_KEY);if(raw){var o=JSON.parse(raw);state.days=o.days||{};state.profile=o.profile||state.profile}}catch(e){}
+  if(state.profile.lang==="en"||state.profile.lang==="th"){lang=state.profile.lang;try{localStorage.setItem(LANG_KEY,lang)}catch(e){}}
   state.profile.cfg=applyCfg(state.profile.cfg);
 }
 function applySnapshot(snap){
@@ -313,11 +348,12 @@ function applySnapshot(snap){
     if(!s.exists)return;
     var id=s.id,d=s.data();
     if(d)d=JSON.parse(JSON.stringify(d)); /* snapshot data is frozen: work on a copy */
-    if(id==="profile"){if(!dirty.profile&&d&&typeof d.goal==="number")prof={goal:d.goal,cfg:d.cfg};return}
+    if(id==="profile"){if(!dirty.profile&&d&&typeof d.goal==="number")prof={goal:d.goal,cfg:d.cfg,lang:d.lang};return}
     if(id.indexOf("d-")===0&&d){days[id.slice(2)]={date:d.date||id.slice(2),checks:d.checks||{},weight:d.weight==null?null:d.weight,waist:d.waist==null?null:d.waist,note:d.note||"",plan:d.plan||"",workout:d.workout||[]}}
   });
   Object.keys(state.days).forEach(function(date){if(dirty["d-"+date])days[date]=state.days[date]});
   state.days=days;state.profile=prof;
+  if(!dirty.profile&&(prof.lang==="en"||prof.lang==="th")&&prof.lang!==lang){lang=prof.lang;try{localStorage.setItem(LANG_KEY,lang)}catch(e){}}
   if(!dirty.profile){prof.cfg=applyCfg(prof.cfg)}else{prof.cfg=CFG}
   if(!state.loaded){state.loaded=true;state.slow=false}
   safeRender();
@@ -332,7 +368,7 @@ async function init(){
   if(db&&uid){
     state.mode="db";dbRef=db;
     renderBanner();
-    db.collection("data/users/"+uid).limit(1000).onSnapshot(function(snap){clearTimeout(slowT);applySnapshot(snap)},function(){state.warn="เชื่อมต่อฐานข้อมูลไม่ได้";renderBanner()});
+    db.collection("data/users/"+uid).limit(1000).onSnapshot(function(snap){clearTimeout(slowT);applySnapshot(snap)},function(){state.warn=T("เชื่อมต่อฐานข้อมูลไม่ได้");renderBanner()});
   }else{
     clearTimeout(slowT);
     state.mode="local";loadLocal();state.loaded=true;
@@ -369,6 +405,7 @@ function safeRender(){if(editing()){needsRender=true;return}render()}
 document.addEventListener("focusout",function(){setTimeout(function(){if(needsRender&&!editing()){needsRender=false;render()}},50)});
 
 function render(){
+  document.documentElement.lang=lang;el("nav.tabs").setAttribute("aria-label",T("เมนูหลัก"));
   renderTop();renderTabs();renderBanner(true);
   var m=el("#main");
   var bn=el("#banner");
@@ -385,24 +422,24 @@ function renderBanner(skipMain){
   b.textContent="";b.className="";
   var msg=null,cls="banner";
   if(state.warn){msg=state.warn;cls="banner warn"}
-  else if(state.mode==="pending"||(!state.loaded&&state.mode==="db")){msg=state.slow?"ยังเชื่อมต่อไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วรอสักครู่":"กำลังโหลดข้อมูล…";cls=state.slow?"banner warn":"banner"}
-  else if(state.mode==="local"){msg="ข้อมูลเก็บในเครื่องนี้เท่านั้น (ล้างข้อมูลเบราว์เซอร์แล้วจะหาย ใช้ปุ่มส่งออกในแท็บความคืบหน้าเพื่อสำรองไว้)";cls="banner"}
+  else if(state.mode==="pending"||(!state.loaded&&state.mode==="db")){msg=state.slow?T("ยังเชื่อมต่อไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วรอสักครู่"):T("กำลังโหลดข้อมูล…");cls=state.slow?"banner warn":"banner"}
+  else if(state.mode==="local"){msg=T("ข้อมูลเก็บในเครื่องนี้เท่านั้น (ล้างข้อมูลเบราว์เซอร์แล้วจะหาย ใช้ปุ่มส่งออกในแท็บความคืบหน้าเพื่อสำรองไว้)");cls="banner"}
   if(msg){b.className=cls;b.textContent=msg}
 }
 function renderTop(){
   var t=el("#topbar");t.textContent="";
   var isToday=state.date===today();
   t.append(
-    h("button",{class:"icon-btn","aria-label":"วันก่อนหน้า",onclick:function(){go(-1)}},"‹"),
-    h("div",{class:"date"},fmtDate(state.date),h("small",{},isToday?"วันนี้":state.date))
+    h("button",{class:"icon-btn","aria-label":T("วันก่อนหน้า"),onclick:function(){go(-1)}},"‹"),
+    h("div",{class:"date"},fmtDate(state.date),h("small",{},isToday?T("วันนี้"):state.date))
   );
-  if(!isToday)t.append(h("button",{class:"pill",onclick:function(){state.date=today();render()}},"วันนี้"));
-  t.append(h("button",{class:"icon-btn","aria-label":"วันถัดไป",onclick:function(){go(1)}},"›"));
+  if(!isToday)t.append(h("button",{class:"pill",onclick:function(){state.date=today();render()}},T("วันนี้")));
+  t.append(h("button",{class:"icon-btn","aria-label":T("วันถัดไป"),onclick:function(){go(1)}},"›"));
 }
 function go(n){state.date=addDays(state.date,n);render()}
 function renderTabs(){
   var t=el("#tabs");t.textContent="";
-  [["today","✅","วันนี้"],["work","🏋️","ซ้อม"],["prog","📈","ความคืบหน้า"],["edit","⚙️","ปรับแต่ง"]].forEach(function(x){
+  [["today","✅",T("วันนี้")],["work","🏋️",T("ซ้อม")],["prog","📈",T("ความคืบหน้า")],["edit","⚙️",T("ปรับแต่ง")]].forEach(function(x){
     t.append(h("button",{role:"tab","aria-selected":state.tab===x[0]?"true":"false",onclick:function(){state.tab=x[0];render();window.scrollTo(0,0)}},h("span",{},x[1]),x[2]));
   });
 }
@@ -416,25 +453,25 @@ function viewToday(){
   frag.append(h("section",{class:"card"},h("div",{class:"score"},ring,h("div",{},stT,stS))));
   var plan0=(getDay(date)||{}).plan||"",pp0=planProgress(date,plan0);
   var sugT=SUGGEST[parse(date).getDay()];
-  frag.append(h("section",{class:"card planbox"},h("h2",{},"ซ้อมวันนี้"),
-    h("div",{class:"pl"},h("b",{},plan0||(sugT?"แนะนำ: "+sugT:"ยังไม่เลือกโปรแกรม")),
-      h("span",{class:"hint"},plan0?(pp0.total?pp0.done+"/"+pp0.total+" เซต · "+pp0.count+" ท่า":(PROGRAMS[plan0]?PROGRAMS[plan0].note:"")):(PROGRAMS[sugT]?PROGRAMS[sugT].note:""))),
-    h("button",{class:"btn sec",onclick:function(){state.tab="work";render();window.scrollTo(0,0)}},plan0?"ไปหน้าซ้อม":"เลือกโปรแกรม")));
+  frag.append(h("section",{class:"card planbox"},h("h2",{},T("ซ้อมวันนี้")),
+    h("div",{class:"pl"},h("b",{},plan0||(sugT?T("แนะนำ: ")+sugT:T("ยังไม่เลือกโปรแกรม"))),
+      h("span",{class:"hint"},plan0?(pp0.total?pp0.done+"/"+pp0.total+T(" เซต · ")+pp0.count+T(" ท่า"):(PROGRAMS[plan0]?PROGRAMS[plan0].note:"")):(PROGRAMS[sugT]?PROGRAMS[sugT].note:""))),
+    h("button",{class:"btn sec",onclick:function(){state.tab="work";render();window.scrollTo(0,0)}},plan0?T("ไปหน้าซ้อม"):T("เลือกโปรแกรม"))));
   function paintScore(){
     var s=score(getDay(date)),ok=s>=PASS;
     ring.style.setProperty("--p",Math.round(s/CHECKS.length*100));
     scoreN.textContent=s+"/"+CHECKS.length;
-    stT.textContent=ok?"ผ่านวันนี้ ✔":"ยังไม่ผ่าน (ต้อง "+PASS+" จาก "+CHECKS.length+")";
-    stS.textContent="สตรีค "+streak()+" วัน · 7 วันล่าสุดผ่าน "+lastWeekPassed()+"/7";
+    stT.textContent=ok?T("ผ่านวันนี้ ✔"):T("ยังไม่ผ่าน (ต้อง ")+PASS+T(" จาก ")+CHECKS.length+")";
+    stS.textContent=T("สตรีค ")+streak()+T(" วัน · 7 วันล่าสุดผ่าน ")+lastWeekPassed()+"/7";
   }
-  var list=h("section",{class:"card"},h("h2",{},"เช็กลิสต์"));
+  var list=h("section",{class:"card"},h("h2",{},T("เช็กลิสต์")));
   CHECKS.forEach(function(c){
     var cb=h("input",{type:"checkbox",id:"c-"+c.k,disabled:!canEdit()});
     cb.checked=!!(d.checks&&d.checks[c.k]);
     cb.addEventListener("change",function(){
       var x=ensureDay(date);x.checks[c.k]=cb.checked;touch(date);paintScore();
     });
-    list.append(h("label",{class:"chk"},cb,h("div",{},h("div",{class:"t"},c.t||"(ไม่มีชื่อ)"),h("div",{class:"s"},c.s))));
+    list.append(h("label",{class:"chk"},cb,h("div",{},h("div",{class:"t"},c.t||T("(ไม่มีชื่อ)")),h("div",{class:"s"},c.s))));
   });
   frag.append(list);
   paintScore();
@@ -445,14 +482,14 @@ function viewToday(){
     inp.addEventListener("input",function(){var x=ensureDay(date);x[key]=num(inp.value);touch(date)});
     return h("label",{class:"f"},label,inp);
   }
-  var note=h("textarea",{id:"note",placeholder:"เช่น วันนี้กินอะไรพลาด / รู้สึกอย่างไร",disabled:!canEdit()});
+  var note=h("textarea",{id:"note",placeholder:T("เช่น วันนี้กินอะไรพลาด / รู้สึกอย่างไร"),disabled:!canEdit()});
   note.value=d.note||"";
   note.addEventListener("input",function(){var x=ensureDay(date);x.note=note.value;touch(date)});
   frag.append(
-    h("section",{class:"card"},h("h2",{},"ตัวเลขร่างกาย (ตอนเช้า หลังเข้าห้องน้ำ)"),
-      h("div",{class:"row"},numField("w","น้ำหนัก (กก.)","weight","0.1","0.0"),numField("wa","รอบเอว (นิ้ว)","waist","0.1","0.0")),
-      h("p",{class:"hint"},"ดูแนวโน้มเฉลี่ย 7 วัน อย่าตัดสินจากตัวเลขรายวัน")),
-    h("section",{class:"card"},h("h2",{},"บันทึกสั้นๆ"),note)
+    h("section",{class:"card"},h("h2",{},T("ตัวเลขร่างกาย (ตอนเช้า หลังเข้าห้องน้ำ)")),
+      h("div",{class:"row"},numField("w",T("น้ำหนัก (กก.)"),"weight","0.1","0.0"),numField("wa",T("รอบเอว (นิ้ว)"),"waist","0.1","0.0")),
+      h("p",{class:"hint"},T("ดูแนวโน้มเฉลี่ย 7 วัน อย่าตัดสินจากตัวเลขรายวัน"))),
+    h("section",{class:"card"},h("h2",{},T("บันทึกสั้นๆ")),note)
   );
   return frag;
 }
@@ -481,8 +518,8 @@ function specOf(name){
   return f;
 }
 function kindOf(name){var s=specOf(name);return s&&s.kind?s.kind:"reps"}
-function fmtSet(s,kind){return kind==="min"?s.r+" นาที":kind==="sec"?s.r+" วิ":s.w+" × "+s.r}
-function targetText(sp){return sp.tg?sp.tg:(sp.lo?sp.s+" × "+sp.lo+"-"+(sp.hi||sp.lo):sp.s+" เซต")}
+function fmtSet(s,kind){return kind==="min"?s.r+T(" นาที"):kind==="sec"?s.r+T(" วิ"):s.w+" × "+s.r}
+function targetText(sp){return sp.tg?sp.tg:(sp.lo?sp.s+" × "+sp.lo+"-"+(sp.hi||sp.lo):sp.s+T(" เซต"))}
 function entryOf(date,name){
   var w=(getDay(date)||{}).workout||[],k=name.toLowerCase(),f=null;
   w.forEach(function(e){if(e.ex.toLowerCase()===k)f=e});return f;
@@ -504,10 +541,10 @@ function exCard(date,sp,onChange){
   var last=lastSession(name,date);
   var cur=entryOf(date,name);
   var pre=cur&&cur.sets.length?cur.sets[cur.sets.length-1]:(last?last.sets[last.sets.length-1]:null);
-  var wt=kind==="reps"?h("input",{type:"number",inputmode:"decimal",step:"0.5","aria-label":"น้ำหนัก กก. "+name,placeholder:"กก.",disabled:!canEdit()}):null;
-  var rp=h("input",{type:"number",inputmode:"numeric",step:"1","aria-label":(kind==="min"?"นาที ":kind==="sec"?"วินาที ":"จำนวนครั้ง ")+name,placeholder:kind==="min"?"นาที":kind==="sec"?"วินาที":"ครั้ง",disabled:!canEdit()});
+  var wt=kind==="reps"?h("input",{type:"number",inputmode:"decimal",step:"0.5","aria-label":T("น้ำหนัก กก. ")+name,placeholder:T("กก."),disabled:!canEdit()}):null;
+  var rp=h("input",{type:"number",inputmode:"numeric",step:"1","aria-label":(kind==="min"?T("นาที "):kind==="sec"?T("วินาที "):T("จำนวนครั้ง "))+name,placeholder:kind==="min"?T("นาที"):kind==="sec"?T("วินาที"):T("ครั้ง"),disabled:!canEdit()});
   if(pre){if(wt)wt.value=pre.w;rp.value=pre.r}
-  var add=h("button",{class:"addset",disabled:!canEdit(),"aria-label":"เพิ่มเซต "+name,onclick:function(){
+  var add=h("button",{class:"addset",disabled:!canEdit(),"aria-label":T("เพิ่มเซต ")+name,onclick:function(){
     var w=wt?num(wt.value):0,r=num(rp.value);
     if(wt&&w==null){wt.focus();return}
     if(r==null||r<=0){rp.focus();return}
@@ -515,17 +552,27 @@ function exCard(date,sp,onChange){
     if(!e){e={ex:name,sets:[]};x.workout.push(e)}
     e.sets.push({w:w,r:Math.round(r)});
     touch(date);paint();onChange();
-  }},"+ เซต");
+  }},T("+ เซต"));
   var form=h("div",{class:"setform"+(wt?"":" one")},wt,rp,add);
+  var reset=armBtn(T("รีเซ็ต"),T("ลบจริง?"),T("รีเซ็ตเซตของ ")+name,function(){
+    var x=ensureDay(date),en=entryOf(date,name);
+    if(!en)return;
+    en.sets=[];
+    if(extra)x.workout.splice(x.workout.indexOf(en),1);
+    touch(date);
+    if(extra)card.remove();else paint();
+    onChange();
+  });
   function paint(){
     var e=entryOf(date,name),n=e?e.sets.length:0;
-    badge.textContent=extra?n+" เซต":n+"/"+sp.s;
+    reset.disabled=!canEdit()||!n;
+    badge.textContent=extra?n+T(" เซต"):n+"/"+sp.s;
     badge.className="badge"+(!extra&&n>=sp.s?" done":"");
     card.classList.toggle("done",!extra&&n>=sp.s);
     chips.textContent="";
     (e?e.sets:[]).forEach(function(s,si){
       chips.append(h("span",{class:"chip"},fmtSet(s,kind),
-        h("button",{"aria-label":"ลบเซต "+(si+1)+" ของ "+name,disabled:!canEdit(),onclick:function(){
+        h("button",{"aria-label":T("ลบเซต ")+(si+1)+T(" ของ ")+name,disabled:!canEdit(),onclick:function(){
           var x=ensureDay(date),en=entryOf(date,name);
           en.sets.splice(si,1);
           if(!en.sets.length&&extra)x.workout.splice(x.workout.indexOf(en),1);
@@ -536,13 +583,13 @@ function exCard(date,sp,onChange){
     });
     var msg="";
     if(last){
-      msg="ครั้งก่อน ("+fmtShort(last.date)+"): "+last.sets.map(function(s){return fmtSet(s,kind)}).join(", ");
-      if(kind==="reps"&&sp.hi&&last.sets.length>=sp.s&&last.sets.every(function(s){return s.r>=sp.hi}))msg+=" → ครบ "+sp.hi+" ครั้งทุกเซต ลองเพิ่มน้ำหนักอีก 2.5 กก.";
-    }else if(kind==="reps")msg="ยังไม่เคยบันทึกท่านี้ เริ่มเบาๆ ให้เหลือแรง 2-3 ครั้ง";
+      msg=T("ครั้งก่อน (")+fmtShort(last.date)+"): "+last.sets.map(function(s){return fmtSet(s,kind)}).join(", ");
+      if(kind==="reps"&&sp.hi&&last.sets.length>=sp.s&&last.sets.every(function(s){return s.r>=sp.hi}))msg+=T(" → ครบ ")+sp.hi+T(" ครั้งทุกเซต ลองเพิ่มน้ำหนักอีก 2.5 กก.");
+    }else if(kind==="reps")msg=T("ยังไม่เคยบันทึกท่านี้ เริ่มเบาๆ ให้เหลือแรง 2-3 ครั้ง");
     hint.textContent=msg;
   }
-  tgt.textContent=extra?"ท่าเสริม":"เป้าหมาย "+targetText(sp);
-  card.append(h("div",{class:"exh"},h("b",{},name),badge),tgt,hint,chips,form);
+  tgt.textContent=extra?T("ท่าเสริม"):T("เป้าหมาย ")+targetText(sp);
+  card.append(h("div",{class:"exh"},h("b",{},name),badge),tgt,hint,chips,form,h("div",{class:"ed-act"},reset));
   paint();
   return card;
 }
@@ -551,18 +598,18 @@ function viewWork(){
   var date=state.date,d=getDay(date)||{workout:[],plan:""},frag=document.createDocumentFragment();
   var dow=parse(date).getDay(),sug=SUGGEST[dow];
 
-  var sel=h("select",{id:"plan","aria-label":"โปรแกรมวันนี้",disabled:!canEdit()});
+  var sel=h("select",{id:"plan","aria-label":T("โปรแกรมวันนี้"),disabled:!canEdit()});
   var plansHere=PLANS.slice();if(d.plan&&plansHere.indexOf(d.plan)<0)plansHere.push(d.plan);
-  plansHere.forEach(function(p){sel.append(h("option",{value:p},p||"— เลือกโปรแกรม —"))});
+  plansHere.forEach(function(p){sel.append(h("option",{value:p},p||T("— เลือกโปรแกรม —")))});
   sel.value=d.plan||"";
   sel.addEventListener("change",function(){var x=ensureDay(date);x.plan=sel.value;touch(date);render()});
-  var head=h("section",{class:"card"},h("h2",{},"โปรแกรมวันนี้"),sel);
+  var head=h("section",{class:"card"},h("h2",{},T("โปรแกรมวันนี้")),sel);
   var plan=d.plan||"";
   if(!plan){
     if(sug&&PROGRAMS[sug]){
-      head.append(h("p",{class:"hint"},"แนะนำสำหรับวัน"+parse(date).toLocaleDateString("th-TH",{weekday:"long"})+": "+sug),
-        h("div",{style:"margin-top:10px"},h("button",{class:"btn",disabled:!canEdit(),onclick:function(){var x=ensureDay(date);x.plan=sug;touch(date);render()}},"เริ่ม "+sug)));
-    }else head.append(h("p",{class:"hint"},"เลือกโปรแกรมด้านบน หรือตั้งตารางประจำสัปดาห์ที่แท็บ “ปรับแต่ง”"));
+      head.append(h("p",{class:"hint"},T("แนะนำสำหรับ")+parse(date).toLocaleDateString(LOC(),{weekday:"long"})+": "+sug),
+        h("div",{style:"margin-top:10px"},h("button",{class:"btn",disabled:!canEdit(),onclick:function(){var x=ensureDay(date);x.plan=sug;touch(date);render()}},T("เริ่ม ")+sug)));
+    }else head.append(h("p",{class:"hint"},T("เลือกโปรแกรมด้านบน หรือตั้งตารางประจำสัปดาห์ที่แท็บ “ปรับแต่ง”")));
   }else{
     head.append(h("p",{class:"hint"},PROGRAMS[plan]?PROGRAMS[plan].note:""));
   }
@@ -577,12 +624,12 @@ function viewWork(){
     if(pp.total){
       var pct=Math.round(pp.done/pp.total*100);
       sum.append(h("div",{class:"bar",role:"progressbar","aria-valuenow":pct,"aria-valuemin":0,"aria-valuemax":100},h("i",{style:"width:"+pct+"%"})),
-        h("p",{class:"hint"},"ทำแล้ว "+pp.done+"/"+pp.total+" เซต · "+n+" เซตทั้งหมด · ปริมาณ "+Math.round(vol).toLocaleString("th-TH")+" กก."+(pct>=100?" 🔥 ครบโปรแกรม":"")));
-    }else if(n){sum.append(h("p",{class:"hint"},n+" เซต · ปริมาณ "+Math.round(vol).toLocaleString("th-TH")+" กก."))}
+        h("p",{class:"hint"},T("ทำแล้ว ")+pp.done+"/"+pp.total+T(" เซต · ")+n+T(" เซตทั้งหมด · ปริมาณ ")+Math.round(vol).toLocaleString(LOC())+T(" กก.")+(pct>=100?T(" 🔥 ครบโปรแกรม"):"")));
+    }else if(n){sum.append(h("p",{class:"hint"},n+T(" เซต · ปริมาณ ")+Math.round(vol).toLocaleString(LOC())+T(" กก.")))}
   }
 
   if(plan&&PROGRAMS[plan]&&PROGRAMS[plan].ex.length){
-    frag.append(h("div",{class:"warm"},"อุ่นเครื่อง 5-8 นาที (เดินชัน/จักรยาน) แล้วทำเซตเบาของท่าแรก 1 เซตก่อนเริ่มจริง"));
+    frag.append(h("div",{class:"warm"},T("อุ่นเครื่อง 5-8 นาที (เดินชัน/จักรยาน) แล้วทำเซตเบาของท่าแรก 1 เซตก่อนเริ่มจริง")));
   }
   planSpecs(plan).forEach(function(sp){frag.append(exCard(date,sp,paintSum))});
 
@@ -591,14 +638,14 @@ function viewWork(){
   ((d.workout)||[]).forEach(function(e){if(!inPlan[e.ex.toLowerCase()])frag.append(exCard(date,{n:e.ex},paintSum))});
 
   var dl=h("datalist",{id:"exlist"});allExercises().forEach(function(x){dl.append(h("option",{value:x}))});
-  var ex=h("input",{type:"text",id:"ex",list:"exlist",placeholder:"พิมพ์ชื่อท่า เช่น Squat",autocomplete:"off",disabled:!canEdit()});
-  frag.append(h("section",{class:"card"},h("h2",{},"เพิ่มท่าเสริม"),
-    h("label",{class:"f"},"ชื่อท่า",ex),dl,
+  var ex=h("input",{type:"text",id:"ex",list:"exlist",placeholder:T("พิมพ์ชื่อท่า เช่น Squat"),autocomplete:"off",disabled:!canEdit()});
+  frag.append(h("section",{class:"card"},h("h2",{},T("เพิ่มท่าเสริม")),
+    h("label",{class:"f"},T("ชื่อท่า"),ex),dl,
     h("div",{style:"margin-top:12px"},h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){
       var name=ex.value.trim();if(!name){ex.focus();return}
       if(!entryOf(date,name)){var x=ensureDay(date);x.workout.push({ex:name,sets:[]});touch(date)}
       render();
-    }},"+ เพิ่มท่า"))));
+    }},T("+ เพิ่มท่า")))));
   paintSum();
   return frag;
 }
@@ -612,7 +659,7 @@ function svgEl(name,attrs,text){
 }
 function chart(points,goal){
   var W=340,H=210,L=38,R=10,T=12,B=26;
-  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"กราฟน้ำหนัก"});
+  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":T("กราฟน้ำหนัก")});
   var ws=points.map(function(p){return p.w}).concat([goal]);
   var lo=Math.floor(Math.min.apply(null,ws)-1),hi=Math.ceil(Math.max.apply(null,ws)+1);
   var t0=points[0].t,t1=points[points.length-1].t,span=Math.max(t1-t0,1);
@@ -624,7 +671,7 @@ function chart(points,goal){
     svg.append(svgEl("text",{x:L-6,y:Y(v)+3,"text-anchor":"end"},v));
   }
   svg.append(svgEl("line",{x1:L,x2:W-R,y1:Y(goal),y2:Y(goal),stroke:"var(--warn)","stroke-width":1.5,"stroke-dasharray":"5 4"}));
-  svg.append(svgEl("text",{x:W-R,y:Y(goal)-4,"text-anchor":"end"},"เป้า "+goal));
+  svg.append(svgEl("text",{x:W-R,y:Y(goal)-4,"text-anchor":"end"},T("เป้า ")+goal));
   points.forEach(function(p){svg.append(svgEl("circle",{cx:X(p.t),cy:Y(p.w),r:3,fill:"var(--mute)",opacity:.55}))});
   var path=points.map(function(p,i){return (i?"L":"M")+X(p.t).toFixed(1)+" "+Y(avgAt(points,i)).toFixed(1)}).join(" ");
   svg.append(svgEl("path",{d:path,fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"}));
@@ -636,31 +683,31 @@ function viewProgress(){
   var frag=document.createDocumentFragment();
   var pts=weightPoints(),goal=state.profile.goal;
   var tiles=h("div",{class:"tiles"});
-  var sec=h("section",{class:"card"},h("h2",{},"น้ำหนัก"));
+  var sec=h("section",{class:"card"},h("h2",{},T("น้ำหนัก")));
   if(pts.length){
     var last=pts[pts.length-1],cur=windowAvg(pts,last.t-6,last.t);
     var start=pts[0].w,prev=windowAvg(pts,last.t-13,last.t-7);
     var rate=prev!=null?cur-prev:null;
     var pct=start>goal?Math.max(0,Math.min(100,(start-cur)/(start-goal)*100)):0;
     tiles.append(
-      tile("เฉลี่ย 7 วัน",r1(cur),"กก."),
-      tile("เหลืออีก",Math.max(0,r1(cur-goal)),"กก."),
-      tile("ลดแล้ว",r1(start-cur),"กก."),
-      tile("ต่อสัปดาห์",rate==null?"–":(rate>0?"+":"")+r1(rate),rate==null?"":"กก.")
+      tile(T("เฉลี่ย 7 วัน"),r1(cur),T("กก.")),
+      tile(T("เหลืออีก"),Math.max(0,r1(cur-goal)),T("กก.")),
+      tile(T("ลดแล้ว"),r1(start-cur),T("กก.")),
+      tile(T("ต่อสัปดาห์"),rate==null?"–":(rate>0?"+":"")+r1(rate),rate==null?"":T("กก."))
     );
     sec.append(tiles,h("div",{class:"bar",role:"progressbar","aria-valuenow":Math.round(pct),"aria-valuemin":0,"aria-valuemax":100},h("i",{style:"width:"+pct+"%"})),
-      h("p",{class:"hint"},"ความคืบหน้าสู่เป้า "+Math.round(pct)+"% · เริ่มที่ "+start+" กก."));
+      h("p",{class:"hint"},T("ความคืบหน้าสู่เป้า ")+Math.round(pct)+T("% · เริ่มที่ ")+start+T(" กก.")));
     if(pts.length>=2)sec.append(chart(pts,goal));
-    else sec.append(h("p",{class:"hint"},"ใส่น้ำหนักอย่างน้อย 2 วัน เพื่อดูกราฟ"));
+    else sec.append(h("p",{class:"hint"},T("ใส่น้ำหนักอย่างน้อย 2 วัน เพื่อดูกราฟ")));
     var ws=sortedDates().filter(function(d){return state.days[d].waist!=null});
     if(ws.length){
       var wf=state.days[ws[0]].waist,wl=state.days[ws[ws.length-1]].waist;
-      sec.append(h("p",{class:"hint"},"รอบเอวล่าสุด "+wl+" นิ้ว ("+(wl-wf<=0?"":"+")+r1(wl-wf)+" จากครั้งแรก "+wf+")"));
+      sec.append(h("p",{class:"hint"},T("รอบเอวล่าสุด ")+wl+T(" นิ้ว (")+(wl-wf<=0?"":"+")+r1(wl-wf)+T(" จากครั้งแรก ")+wf+")"));
     }
-    sec.append(h("p",{class:"hint"},"เส้นเขียว = ค่าเฉลี่ย 7 วัน · จุดเทา = น้ำหนักรายวัน"));
+    sec.append(h("p",{class:"hint"},T("เส้นเขียว = ค่าเฉลี่ย 7 วัน · จุดเทา = น้ำหนักรายวัน")));
   }else{
     sec.append(h("div",{class:"bar",role:"progressbar","aria-valuenow":0,"aria-valuemin":0,"aria-valuemax":100},h("i",{style:"width:0%"})),
-      h("p",{class:"hint"},"ความคืบหน้าสู่เป้า 0% · ยังไม่มีข้อมูลน้ำหนัก ใส่ที่แท็บ “วันนี้”"));
+      h("p",{class:"hint"},T("ความคืบหน้าสู่เป้า 0% · ยังไม่มีข้อมูลน้ำหนัก ใส่ที่แท็บ “วันนี้”")));
   }
   frag.append(sec);
 
@@ -670,16 +717,16 @@ function viewProgress(){
     var c=s>=PASS?"s3":s>=Math.ceil(CHECKS.length/2)?"s2":s>=1?"s1":"";
     grid.append(h("div",{class:"cell "+c+(i===0?" now":""),title:ds},""+parse(ds).getDate()));
   }
-  frag.append(h("section",{class:"card"},h("h2",{},"14 วันล่าสุด"),grid,
-    h("p",{class:"hint"},"เขียวเข้ม = ผ่าน (≥"+PASS+"/"+CHECKS.length+") · เขียวอ่อน = เกินครึ่ง · เหลือง = น้อยกว่านั้น · เทา ไม่ได้ทำ"),
-    h("p",{class:"hint"},"สตรีคปัจจุบัน "+streak()+" วัน")));
+  frag.append(h("section",{class:"card"},h("h2",{},T("14 วันล่าสุด")),grid,
+    h("p",{class:"hint"},T("เขียวเข้ม = ผ่าน (≥")+PASS+"/"+CHECKS.length+T(") · เขียวอ่อน = เกินครึ่ง · เหลือง = น้อยกว่านั้น · เทา ไม่ได้ทำ")),
+    h("p",{class:"hint"},T("สตรีคปัจจุบัน ")+streak()+T(" วัน"))));
 
   var gi=h("input",{type:"number",inputmode:"decimal",step:"0.5",id:"goal",disabled:!canEdit()});
   gi.value=goal;
   gi.addEventListener("input",function(){var v=num(gi.value);if(v&&v>30&&v<300){state.profile.goal=v;touch("profile")}});
-  frag.append(h("section",{class:"card"},h("h2",{},"ตั้งค่า"),
-    h("label",{class:"f"},"น้ำหนักเป้าหมาย (กก.)",gi),
-    h("div",{style:"margin-top:12px"},h("button",{class:"btn sec",onclick:showExport},"ส่งออกข้อมูลให้เทรนเนอร์"))));
+  frag.append(h("section",{class:"card"},h("h2",{},T("ตั้งค่า")),
+    h("label",{class:"f"},T("น้ำหนักเป้าหมาย (กก.)"),gi),
+    h("div",{style:"margin-top:12px"},h("button",{class:"btn sec",onclick:showExport},T("ส่งออกข้อมูลให้เทรนเนอร์")))));
   return frag;
 }
 function tile(label,val,unit){return h("div",{class:"tile"},h("small",{},label),h("b",{},""+val),unit?h("em",{},unit):null)}
@@ -718,8 +765,8 @@ function renameProgram(p,inp){
 }
 function exEditor(p,e,ei){
   var kind=e.kind||"reps";
-  var typ=h("select",{"aria-label":"ชนิดท่า",disabled:!canEdit()},
-    h("option",{value:"reps"},"ครั้ง × น้ำหนัก"),h("option",{value:"sec"},"จับเวลา (วินาที)"),h("option",{value:"min"},"จับเวลา (นาที)"));
+  var typ=h("select",{"aria-label":T("ชนิดท่า"),disabled:!canEdit()},
+    h("option",{value:"reps"},T("ครั้ง × น้ำหนัก")),h("option",{value:"sec"},T("จับเวลา (วินาที)")),h("option",{value:"min"},T("จับเวลา (นาที)")));
   typ.value=kind;
   typ.addEventListener("change",function(){
     if(typ.value==="reps"){delete e.kind;delete e.tg;e.lo=e.lo||8;e.hi=e.hi||12}
@@ -729,86 +776,107 @@ function exEditor(p,e,ei){
   var body;
   if(kind==="reps"){
     body=h("div",{class:"ed-grid3"},
-      lab("เซต",nin(e.s,"จำนวนเซต "+e.n,function(v){e.s=v;commit()})),
-      lab("ครั้งต่ำสุด",nin(e.lo,"ครั้งต่ำสุด "+e.n,function(v){e.lo=v;if(e.hi<v)e.hi=v;commit()})),
-      lab("ครั้งสูงสุด",nin(e.hi,"ครั้งสูงสุด "+e.n,function(v){e.hi=Math.max(v,e.lo);commit()})));
+      lab(T("เซต"),nin(e.s,T("จำนวนเซต ")+e.n,function(v){e.s=v;commit()})),
+      lab(T("ครั้งต่ำสุด"),nin(e.lo,T("ครั้งต่ำสุด ")+e.n,function(v){e.lo=v;if(e.hi<v)e.hi=v;commit()})),
+      lab(T("ครั้งสูงสุด"),nin(e.hi,T("ครั้งสูงสุด ")+e.n,function(v){e.hi=Math.max(v,e.lo);commit()})));
   }else{
     body=h("div",{class:"ed-grid2"},
-      lab("เซต",nin(e.s,"จำนวนเซต "+e.n,function(v){e.s=v;commit()})),
-      lab("เป้าหมาย",tin(e.tg||"","เช่น 30-45 วินาที","เป้าหมาย "+e.n,function(x){e.tg=x.value;commit()})));
+      lab(T("เซต"),nin(e.s,T("จำนวนเซต ")+e.n,function(v){e.s=v;commit()})),
+      lab(T("เป้าหมาย"),tin(e.tg||"",T("เช่น 30-45 วินาที"),T("เป้าหมาย ")+e.n,function(x){e.tg=x.value;commit()})));
   }
   return h("div",{class:"ed-item"},
-    tin(e.n,"ชื่อท่า","ชื่อท่าที่ "+(ei+1),function(x){if(x.value.trim()){e.n=x.value.trim();commit()}}),
+    tin(e.n,T("ชื่อท่า"),T("ชื่อท่าที่ ")+(ei+1),function(x){if(x.value.trim()){e.n=x.value.trim();commit()}}),
     h("div",{style:"margin-top:6px"},typ),
     h("div",{style:"margin-top:2px"},body),
     h("div",{class:"ed-act"},
-      mini("▲","ย้ายท่าขึ้น",function(){move(p.ex,ei,-1)},ei===0),
-      mini("▼","ย้ายท่าลง",function(){move(p.ex,ei,1)},ei===p.ex.length-1),
-      armBtn("ลบท่า","ลบจริง?","ลบท่า "+e.n,function(){p.ex.splice(ei,1);commit();render()})));
+      mini("▲",T("ย้ายท่าขึ้น"),function(){move(p.ex,ei,-1)},ei===0),
+      mini("▼",T("ย้ายท่าลง"),function(){move(p.ex,ei,1)},ei===p.ex.length-1),
+      armBtn(T("ลบท่า"),T("ลบจริง?"),T("ลบท่า ")+e.n,function(){p.ex.splice(ei,1);commit();render()})));
+}
+function cfgNorm(c){var x=sanitizeCfg(c);x.programs.forEach(function(p){delete p.id});return JSON.stringify(x)}
+function setLang(l){
+  if(l===lang)return;
+  var old=lang,pristine=cfgNorm(CFG)===cfgNorm(defaultCfg(old));
+  lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+  if(pristine){
+    var a=defaultCfg(old),b=defaultCfg(l),pm={},em={};
+    a.programs.forEach(function(p,i){pm[p.name]=b.programs[i].name;p.ex.forEach(function(e,j){em[e.n]=b.programs[i].ex[j].n})});
+    Object.keys(state.days).forEach(function(d){
+      var x=state.days[d],ch=false;
+      if(pm[x.plan]!==undefined&&pm[x.plan]!==x.plan){x.plan=pm[x.plan];ch=true}
+      (x.workout||[]).forEach(function(w){if(em[w.ex]!==undefined&&em[w.ex]!==w.ex){w.ex=em[w.ex];ch=true}});
+      if(ch)touch(d);
+    });
+    CFG=sanitizeCfg(b);derive();
+  }
+  state.profile.cfg=CFG;state.profile.lang=l;touch("profile");render();
 }
 function viewEdit(){
   var frag=document.createDocumentFragment();
+  var ls=h("select",{"aria-label":"Language / ภาษา",disabled:!canEdit()},h("option",{value:"th"},"ไทย"),h("option",{value:"en"},"English"));
+  ls.value=lang;ls.addEventListener("change",function(){setLang(ls.value)});
+  frag.append(h("section",{class:"card ed"},h("h2",{},"Language / ภาษา"),ls));
   /* checklist */
-  var cs=h("section",{class:"card ed"},h("h2",{},"เช็กลิสต์ประจำวัน"));
+  var cs=h("section",{class:"card ed"},h("h2",{},T("เช็กลิสต์ประจำวัน")));
   CFG.checks.forEach(function(c,i){
     cs.append(h("div",{class:"ed-item"},
-      tin(c.t,"ชื่อข้อ","ชื่อข้อที่ "+(i+1),function(x){c.t=x.value;commit()}),
-      tin(c.s,"คำอธิบายสั้นๆ (ไม่บังคับ)","คำอธิบายข้อที่ "+(i+1),function(x){c.s=x.value;commit()}),
+      tin(c.t,T("ชื่อข้อ"),T("ชื่อข้อที่ ")+(i+1),function(x){c.t=x.value;commit()}),
+      tin(c.s,T("คำอธิบายสั้นๆ (ไม่บังคับ)"),T("คำอธิบายข้อที่ ")+(i+1),function(x){c.s=x.value;commit()}),
       h("div",{class:"ed-act"},
-        mini("▲","ย้ายข้อขึ้น",function(){move(CFG.checks,i,-1)},i===0),
-        mini("▼","ย้ายข้อลง",function(){move(CFG.checks,i,1)},i===CFG.checks.length-1),
-        armBtn("ลบ","ลบจริง?","ลบข้อ "+c.t,function(){
+        mini("▲",T("ย้ายข้อขึ้น"),function(){move(CFG.checks,i,-1)},i===0),
+        mini("▼",T("ย้ายข้อลง"),function(){move(CFG.checks,i,1)},i===CFG.checks.length-1),
+        armBtn(T("ลบ"),T("ลบจริง?"),T("ลบข้อ ")+c.t,function(){
           if(CFG.checks.length<=1)return;
           CFG.checks.splice(i,1);CFG.pass=Math.min(CFG.pass,CFG.checks.length);commit();render();
         }))));
   });
-  var passSel=h("select",{"aria-label":"ต้องทำกี่ข้อถึงจะผ่านวัน",disabled:!canEdit()});
-  for(var n=1;n<=CFG.checks.length;n++)passSel.append(h("option",{value:n},n+" จาก "+CFG.checks.length+" ข้อ"));
+  var passSel=h("select",{"aria-label":T("ต้องทำกี่ข้อถึงจะผ่านวัน"),disabled:!canEdit()});
+  for(var n=1;n<=CFG.checks.length;n++)passSel.append(h("option",{value:n},n+T(" จาก ")+CFG.checks.length+T(" ข้อ")));
   passSel.value=PASS;
   passSel.addEventListener("change",function(){CFG.pass=Number(passSel.value);commit()});
-  cs.append(h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){CFG.checks.push({k:"c"+uid6(),t:"ข้อใหม่",s:""});commit();render()}},"+ เพิ่มข้อ"),
-    lab("ผ่านวันเมื่อทำได้อย่างน้อย",passSel),
-    h("p",{class:"hint"},"ลบข้อแล้วข้อมูลเก่าไม่หาย แต่จะไม่ถูกนับคะแนนอีก"));
+  cs.append(h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){CFG.checks.push({k:"c"+uid6(),t:T("ข้อใหม่"),s:""});commit();render()}},T("+ เพิ่มข้อ")),
+    lab(T("ผ่านวันเมื่อทำได้อย่างน้อย"),passSel),
+    h("p",{class:"hint"},T("ลบข้อแล้วข้อมูลเก่าไม่หาย แต่จะไม่ถูกนับคะแนนอีก")));
   frag.append(cs);
   /* weekly schedule */
-  var ws=h("section",{class:"card ed"},h("h2",{},"ตารางประจำสัปดาห์"),h("p",{class:"hint"},"โปรแกรมที่แนะนำในแต่ละวัน"));
+  var ws=h("section",{class:"card ed"},h("h2",{},T("ตารางประจำสัปดาห์")),h("p",{class:"hint"},T("โปรแกรมที่แนะนำในแต่ละวัน")));
   [1,2,3,4,5,6,0].forEach(function(dw){
-    var sel=h("select",{"aria-label":"โปรแกรมวัน"+DOW[dw],disabled:!canEdit()},h("option",{value:""},"— ไม่แนะนำ —"));
+    var sel=h("select",{"aria-label":T("โปรแกรมวัน")+T(DOW[dw]),disabled:!canEdit()},h("option",{value:""},T("— ไม่แนะนำ —")));
     CFG.programs.forEach(function(p){sel.append(h("option",{value:p.name},p.name))});
     sel.value=CFG.suggest[dw];
     if(sel.value!==CFG.suggest[dw])sel.value="";
     sel.addEventListener("change",function(){CFG.suggest[dw]=sel.value;commit()});
-    ws.append(lab(DOW[dw],sel));
+    ws.append(lab(T(DOW[dw]),sel));
   });
   frag.append(ws);
   /* programs */
-  var ps=h("section",{class:"card ed"},h("h2",{},"โปรแกรมซ้อม"));
+  var ps=h("section",{class:"card ed"},h("h2",{},T("โปรแกรมซ้อม")));
   CFG.programs.forEach(function(p,pi){
     var det=h("details",{class:"ed-prog"});
     if(openProg[p.id])det.open=true;
     det.addEventListener("toggle",function(){openProg[p.id]=det.open});
-    det.append(h("summary",{},h("b",{},p.name),h("span",{class:"hint"},p.ex.length+" ท่า")),
-      lab("ชื่อโปรแกรม",tin(p.name,"ชื่อโปรแกรม","ชื่อโปรแกรม",function(x){renameProgram(p,x)},"change")),
-      lab("โน้ต",tin(p.note,"เช่น อก · หลัง · ไหล่","โน้ตโปรแกรม "+p.name,function(x){p.note=x.value;commit()})));
+    det.append(h("summary",{},h("b",{},p.name),h("span",{class:"hint"},p.ex.length+T(" ท่า"))),
+      lab(T("ชื่อโปรแกรม"),tin(p.name,T("ชื่อโปรแกรม"),T("ชื่อโปรแกรม"),function(x){renameProgram(p,x)},"change")),
+      lab(T("โน้ต"),tin(p.note,T("เช่น อก · หลัง · ไหล่"),T("โน้ตโปรแกรม ")+p.name,function(x){p.note=x.value;commit()})));
     p.ex.forEach(function(e,ei){det.append(exEditor(p,e,ei))});
-    det.append(h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){p.ex.push({n:"ท่าใหม่",s:3,lo:8,hi:12});openProg[p.id]=true;commit();render()}},"+ เพิ่มท่า"),
+    det.append(h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){p.ex.push({n:T("ท่าใหม่"),s:3,lo:8,hi:12});openProg[p.id]=true;commit();render()}},T("+ เพิ่มท่า")),
       h("div",{class:"ed-act"},
-        mini("▲","ย้ายโปรแกรมขึ้น",function(){move(CFG.programs,pi,-1)},pi===0),
-        mini("▼","ย้ายโปรแกรมลง",function(){move(CFG.programs,pi,1)},pi===CFG.programs.length-1),
-        armBtn("ลบโปรแกรม","ลบจริง?","ลบโปรแกรม "+p.name,function(){
+        mini("▲",T("ย้ายโปรแกรมขึ้น"),function(){move(CFG.programs,pi,-1)},pi===0),
+        mini("▼",T("ย้ายโปรแกรมลง"),function(){move(CFG.programs,pi,1)},pi===CFG.programs.length-1),
+        armBtn(T("ลบโปรแกรม"),T("ลบจริง?"),T("ลบโปรแกรม ")+p.name,function(){
           CFG.programs.splice(pi,1);CFG.suggest=CFG.suggest.map(function(x){return x===p.name?"":x});commit();render();
         })));
     ps.append(det);
   });
   ps.append(h("button",{class:"btn",disabled:!canEdit(),onclick:function(){
-    var n=1,name;do{name="โปรแกรมใหม่ "+n++}while(CFG.programs.some(function(q){return q.name===name}));
+    var n=1,name;do{name=T("โปรแกรมใหม่ ")+n++}while(CFG.programs.some(function(q){return q.name===name}));
     var np={id:uid6(),name:name,note:"",ex:[]};CFG.programs.push(np);openProg[np.id]=true;commit();render();
-  }},"+ สร้างโปรแกรมใหม่"),
-    h("p",{class:"hint"},"เปลี่ยนชื่อท่า = ประวัติ “ครั้งก่อน” ของท่านั้นจะไม่ตามไปด้วย · ลบโปรแกรมแล้วบันทึกซ้อมเก่ายังอยู่"));
+  }},T("+ สร้างโปรแกรมใหม่")),
+    h("p",{class:"hint"},T("เปลี่ยนชื่อท่า = ประวัติ “ครั้งก่อน” ของท่านั้นจะไม่ตามไปด้วย · ลบโปรแกรมแล้วบันทึกซ้อมเก่ายังอยู่")));
   frag.append(ps);
-  frag.append(h("section",{class:"card ed"},h("h2",{},"รีเซ็ต"),
-    h("p",{class:"hint"},"คืนเช็กลิสต์ โปรแกรม และตารางเป็นค่าเริ่มต้น (ข้อมูลที่บันทึกไว้ไม่หาย)"),
-    h("div",{class:"ed-act"},armBtn("รีเซ็ตค่าเริ่มต้น","กดอีกครั้งเพื่อยืนยัน","รีเซ็ตเป็นค่าเริ่มต้น",function(){applyCfg(null);state.profile.cfg=CFG;touch("profile");render()}))));
+  frag.append(h("section",{class:"card ed"},h("h2",{},T("รีเซ็ต")),
+    h("p",{class:"hint"},T("คืนเช็กลิสต์ โปรแกรม และตารางเป็นค่าเริ่มต้น (ข้อมูลที่บันทึกไว้ไม่หาย)")),
+    h("div",{class:"ed-act"},armBtn(T("รีเซ็ตค่าเริ่มต้น"),T("กดอีกครั้งเพื่อยืนยัน"),T("รีเซ็ตเป็นค่าเริ่มต้น"),function(){applyCfg(null);state.profile.cfg=CFG;touch("profile");render()}))));
   return frag;
 }
 
@@ -823,19 +891,19 @@ function exportText(){
   return lines.join("\n");
 }
 function showExport(){
-  var ta=h("textarea",{readonly:true,"aria-label":"ข้อมูลที่ส่งออก"});ta.value=exportText();
-  var msg=h("p",{class:"hint"},"กดคัดลอก แล้ววางในแชทกับเทรนเนอร์");
+  var ta=h("textarea",{readonly:true,"aria-label":T("ข้อมูลที่ส่งออก")});ta.value=exportText();
+  var msg=h("p",{class:"hint"},T("กดคัดลอก แล้ววางในแชทกับเทรนเนอร์"));
   var m=el("#modal");
   function close(){m.textContent=""}
   m.append(h("div",{class:"modal",onclick:function(e){if(e.target.classList.contains("modal"))close()}},
-    h("div",{class:"box",role:"dialog","aria-modal":"true","aria-label":"ส่งออกข้อมูล"},ta,msg,
+    h("div",{class:"box",role:"dialog","aria-modal":"true","aria-label":T("ส่งออกข้อมูล")},ta,msg,
       h("button",{class:"btn",onclick:function(){
         ta.focus();ta.select();
         var ok=false;
-        try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent="คัดลอกแล้ว ✔"},function(){msg.textContent="คัดลอกอัตโนมัติไม่ได้ เลือกข้อความแล้วกดคัดลอกเอง"});ok=true}}catch(e){}
-        if(!ok)msg.textContent="เลือกข้อความแล้วกดคัดลอกเอง";
-      }},"คัดลอก"),
-      h("button",{class:"btn sec",onclick:close},"ปิด"))));
+        try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent=T("คัดลอกแล้ว ✔")},function(){msg.textContent=T("คัดลอกอัตโนมัติไม่ได้ เลือกข้อความแล้วกดคัดลอกเอง")});ok=true}}catch(e){}
+        if(!ok)msg.textContent=T("เลือกข้อความแล้วกดคัดลอกเอง");
+      }},T("คัดลอก")),
+      h("button",{class:"btn sec",onclick:close},T("ปิด")))));
   setTimeout(function(){ta.focus();ta.select()},0);
 }
 
