@@ -739,7 +739,7 @@ function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i
 function armBtn(label,armed,aria,fn){
   var b=h("button",{class:"mini bad","aria-label":aria,disabled:!canEdit()},label),t=null;
   b.addEventListener("click",function(){
-    if(t){clearTimeout(t);t=null;fn();return}
+    if(t){clearTimeout(t);t=null;b.textContent=label;b.classList.remove("armed");fn();return}
     b.textContent=armed;b.classList.add("armed");
     t=setTimeout(function(){t=null;b.textContent=label;b.classList.remove("armed")},3000);
   });
