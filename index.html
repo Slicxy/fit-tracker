@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Tracker</title>
+<meta name="claude:search" content="A mobile-first daily tracker with a six-item habit checklist, body weight and waist entries, a gym set log with last-session hints, and a weight trend chart with streaks. Thai interface. Looks like a simple fitness log app with a bottom tab bar.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#09090b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fit Tracker">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#09090b;--card:#151518;--card2:#1c1c20;--ink:#f4f4f1;--mute:#8d8d95;--line:#26262b;
+  --accent:#c8ff3d;--accent-ink:#0b1200;--accent-soft:#1f2a0c;--warn:#ff7a30;--bad:#ff5d5d;
+  --cell0:#34343c;--cell1:#4a3a14;--cell2:#5d7a1a;--cell3:#c8ff3d;
+  --display:"Barlow Condensed","Google Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:104px;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:6px 14px}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 80%,transparent);padding:12px 14px 14px}
+.top-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.top-in .date{flex:1;text-align:center;font-family:var(--display);font-weight:700;font-size:26px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.top-in .date small{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--accent);font-size:12px;letter-spacing:.08em;margin-top:4px}
+.icon-btn{border:0;background:var(--card2);color:var(--ink);width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.icon-btn:active{transform:scale(.94);background:var(--accent);color:var(--accent-ink)}
+.pill{border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:44px}
+.banner{margin:6px 0 10px;padding:10px 14px;border-radius:14px;background:var(--card2);color:var(--mute);font-size:13px}
+.banner.warn{background:#2c1a0e;color:#ffb27a}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:12px 0}
+.card h2{margin:0 0 10px;font-family:var(--display);font-size:15px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:34px;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--cell0) 0);flex:none}
+.ring span{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.score b{font-family:var(--display);font-size:26px;line-height:1.1;font-weight:700;text-transform:uppercase}
+.score p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.chk{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:8px 0;background:var(--card2);border-radius:16px;cursor:pointer;min-height:60px}
+.chk:has(input:checked){background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.chk input{appearance:none;-webkit-appearance:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);flex:none;display:grid;place-items:center;margin:0;background:transparent}
+.chk input:checked{background:var(--accent);border-color:var(--accent)}
+.chk input:checked::after{content:"";width:8px;height:14px;border:solid var(--accent-ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:focus-visible,.pill:focus-visible,.icon-btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chk .t{font-weight:700}
+.chk .s{font-size:12.5px;color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+input[type=number],input[type=text],select,textarea{width:100%;font:inherit;font-family:var(--display);font-size:24px;font-weight:600;color:var(--ink);background:var(--card2);border:0;border-radius:14px;padding:10px 14px;min-height:52px;margin-top:6px}
+select,textarea,input[type=text]{font-family:"Google Sans",sans-serif;font-size:16px;font-weight:400}
+textarea{resize:vertical;min-height:80px}
+input:disabled,button:disabled,select:disabled,textarea:disabled{opacity:.45}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:12px 18px;min-height:54px;cursor:pointer;width:100%}
+.btn.sec{background:var(--card2);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.ex{padding:10px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.ex b{display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--card2);border-radius:999px;padding:2px 2px 2px 14px;font-family:var(--display);font-size:20px;font-weight:600}
+.chip button{border:0;background:transparent;color:var(--mute);width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card2);border-radius:18px;padding:12px 14px}
+.tile small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tile b{font-family:var(--display);font-size:40px;line-height:1.05;font-weight:700;color:var(--accent)}
+.tile em{font-style:normal;font-size:13px;color:var(--mute);margin-left:4px}
+.bar{height:16px;border-radius:99px;background:var(--cell0);overflow:hidden;margin:14px 0 4px;box-shadow:inset 0 0 0 1px #ffffff14}
+.bar i{display:block;height:100%;min-width:16px;background:var(--accent);border-radius:99px}
+.grid14{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cell{aspect-ratio:1;border-radius:12px;background:var(--cell0);display:grid;place-items:center;font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink)}
+.cell.s1{background:var(--cell1)}.cell.s2{background:var(--cell2)}.cell.s3{background:var(--cell3);color:var(--accent-ink)}
+.cell.now{outline:2px solid var(--ink);outline-offset:2px}
+svg{width:100%;height:auto;display:block;margin-top:8px}
+svg text{fill:var(--mute);font-size:10px;font-family:inherit}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:6;pointer-events:none}
+nav.tabs .in{display:flex;width:100%;max-width:480px;background:#1c1c20ee;backdrop-filter:blur(12px);border-radius:999px;padding:6px;pointer-events:auto;box-shadow:0 8px 30px #000a}
+nav.tabs button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-size:12px;padding:8px 4px;min-height:56px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
+nav.tabs button span{font-size:20px;line-height:1.2}
+nav.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .box{background:var(--card);border-radius:22px;padding:16px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column;gap:10px}
+.modal textarea{flex:1;min-height:220px;font-size:12.5px;font-weight:400;font-family:ui-monospace,Menlo,Consolas,monospace}
+.exc{padding:14px 16px}
+.exc.done{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.exh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exh b{font-size:17px;margin:0}
+.badge{font-family:var(--display);font-size:20px;font-weight:700;background:var(--card2);border-radius:999px;padding:2px 12px;min-width:56px;text-align:center}
+.badge.done{background:var(--accent);color:var(--accent-ink)}
+.exc .tg{color:var(--accent);font-size:13px;margin-top:2px}
+.exc .chips{margin-top:10px}
+.setform{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px;align-items:center}
+.setform.one{grid-template-columns:1fr auto}
+.setform input{margin-top:0;min-height:50px;font-size:22px;text-align:center}
+.addset{border:0;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-size:20px;font-weight:700;border-radius:14px;padding:0 18px;min-height:50px;cursor:pointer}
+.addset:active{transform:scale(.97)}
+.warm{font-size:13px;color:var(--mute);padding:4px 6px}
+.sum .bar{margin-top:12px}
+.planbox .pl{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.planbox .pl b{font-family:var(--display);font-size:28px;line-height:1.1;text-transform:uppercase}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in" id="topbar"></div></header>
+<main class="wrap" id="main"></main>
+<nav class="tabs" aria-label="เมนูหลัก"><div class="in" id="tabs"></div></nav>
+<div id="modal"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- config ---------- */
+var CHECKS=[
+  {k:"sleep",  t:"นอนตรงเวลา",        s:"นอนก่อน 23:30 · ตื่นก่อน 8:00 (รวมวันหยุด)"},
+  {k:"protein",t:"มื้อเช้ามีโปรตีน",   s:"ไข่ / นม / อกไก่ ไม่ใช่แค่แซนวิช"},
+  {k:"lunch",  t:"ไม่ข้ามมื้อกลางวัน", s:"กินครบ 3 มื้อ"},
+  {k:"nosugar",t:"ไม่ดื่มน้ำหวาน",     s:"โค้กซีโร่ได้ · ชานมไม่เกิน 1 แก้ว/สัปดาห์"},
+  {k:"water",  t:"น้ำเปล่า 3 ลิตร",    s:"ขวด 1 ลิตร 3 ขวด"},
+  {k:"steps",  t:"เดิน 8,000 ก้าว",    s:"ลุกจากโต๊ะทุกชั่วโมง"}
+];
+var PASS=5;
+var PROGRAMS={
+  "Upper A":{note:"อก · หลัง · ไหล่ · แขน",ex:[
+    {n:"Bench press",s:3,lo:8,hi:10},
+    {n:"Lat pulldown",s:3,lo:8,hi:12},
+    {n:"Dumbbell shoulder press",s:3,lo:8,hi:12},
+    {n:"Seated cable row",s:3,lo:10,hi:12},
+    {n:"Triceps pushdown",s:2,lo:10,hi:15},
+    {n:"Biceps curl",s:2,lo:10,hi:15}]},
+  "Lower A":{note:"ขา · สะโพก (เน้นต้นขาหน้า)",ex:[
+    {n:"Leg press",s:3,lo:10,hi:12},
+    {n:"Romanian deadlift",s:3,lo:8,hi:10},
+    {n:"Leg curl",s:3,lo:10,hi:12},
+    {n:"Leg extension",s:2,lo:12,hi:15},
+    {n:"Calf raise",s:3,lo:12,hi:15},
+    {n:"Plank",s:3,kind:"sec",tg:"30-45 วินาที"}]},
+  "Upper B":{note:"อกบน · หลัง · ไหล่ข้าง · แขน",ex:[
+    {n:"Incline dumbbell press",s:3,lo:8,hi:12},
+    {n:"Machine row",s:3,lo:8,hi:12},
+    {n:"Lateral raise",s:3,lo:12,hi:15},
+    {n:"Face pull",s:3,lo:12,hi:15},
+    {n:"Overhead triceps extension",s:2,lo:10,hi:15},
+    {n:"Hammer curl",s:2,lo:10,hi:15}]},
+  "Lower B":{note:"ขา · สะโพก (เน้นหลังขา/ก้น)",ex:[
+    {n:"Goblet squat",s:3,lo:8,hi:10},
+    {n:"Hip thrust",s:3,lo:8,hi:12},
+    {n:"Seated leg curl",s:3,lo:10,hi:12},
+    {n:"Back extension",s:2,lo:12,hi:15},
+    {n:"Seated calf raise",s:3,lo:12,hi:15},
+    {n:"Cable crunch",s:3,lo:12,hi:15}]},
+  "Full body เบา":{note:"ซ้อมเบา ฟื้นตัว (เหลือแรง 3-4 ครั้ง)",ex:[
+    {n:"Leg press",s:2,lo:12,hi:15},
+    {n:"Chest press machine",s:2,lo:12,hi:15},
+    {n:"Lat pulldown",s:2,lo:12,hi:15},
+    {n:"Shoulder press machine",s:2,lo:12,hi:15},
+    {n:"Plank",s:2,kind:"sec",tg:"30 วินาที"}]},
+  "เดินชัน / คาร์ดิโอ":{note:"ไม่วิ่ง ไม่กระโดด ใช้ลู่เดินชันหรือจักรยาน",ex:[
+    {n:"เดินเร็วบนลู่ชัน",s:1,kind:"min",tg:"30-40 นาที"}]},
+  "พัก":{note:"พักเต็มวัน เดินเบาๆ ยืดเหยียด",ex:[]}
+};
+var PLANS=[""].concat(Object.keys(PROGRAMS));
+var SUGGEST=["พัก","Upper A","Lower A","เดินชัน / คาร์ดิโอ","Upper B","Lower B","Full body เบา"];
+var COMMON=["Squat","Barbell row","Incline bench press","Dumbbell curl","Leg raise","Cable fly","Dumbbell row","Elliptical"];
+var LS_KEY="fit-tracker-v1";
+
+/* ---------- helpers ---------- */
+function h(tag,props){
+  var e=document.createElement(tag),p=props||{},k;
+  for(k in p){var v=p[k];
+    if(k==="class")e.className=v;
+    else if(k==="text")e.textContent=v;
+    else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
+    else if(v===true)e.setAttribute(k,"");
+    else if(v!==false&&v!=null)e.setAttribute(k,v);
+  }
+  for(var i=2;i<arguments.length;i++){
+    var c=arguments[i];
+    if(Array.isArray(c)){c.forEach(function(x){if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x))});}
+    else if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));
+  }
+  return e;
+}
+function pad(n){return n<10?"0"+n:""+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[2])}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ymd(d)}
+function dayNum(s){var a=s.split("-").map(Number);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/86400000)}
+function today(){return ymd(new Date())}
+function fmtDate(s){return parse(s).toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short"})}
+function fmtShort(s){return parse(s).toLocaleDateString("th-TH",{day:"numeric",month:"short"})}
+function num(v){var x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:null}
+function r1(x){return Math.round(x*10)/10}
+function el(sel){return document.querySelector(sel)}
+
+/* ---------- state ---------- */
+var state={tab:"today",date:today(),days:{},profile:{goal:120},loaded:false,mode:"pending",slow:false};
+var dirty={},edits={},timers={},chain={};
+var dbRef=null,uid=null,needsRender=false;
+
+function getDay(date){return state.days[date]}
+function ensureDay(date){
+  if(!state.days[date])state.days[date]={date:date,checks:{},weight:null,waist:null,note:"",plan:"",workout:[]};
+  var d=state.days[date];
+  if(!d.checks)d.checks={};
+  if(!d.workout)d.workout=[];
+  return d;
+}
+function score(d){if(!d||!d.checks)return 0;var n=0;CHECKS.forEach(function(c){if(d.checks[c.k])n++});return n}
+function passed(date){return score(state.days[date])>=PASS}
+function canEdit(){return state.loaded}
+
+/* ---------- persistence ---------- */
+function keyOf(date){return date==="profile"?"profile":"d-"+date}
+function touch(date){
+  var key=keyOf(date);
+  dirty[key]=true;edits[key]=(edits[key]||0)+1;
+  clearTimeout(timers[key]);
+  timers[key]=setTimeout(function(){flush(date)},600);
+}
+function flushAll(){Object.keys(timers).forEach(function(key){
+  if(dirty[key]){clearTimeout(timers[key]);flush(key==="profile"?"profile":key.slice(2))}});}
+function payload(date){
+  if(date==="profile")return {goal:state.profile.goal,type:"profile"};
+  var d=state.days[date];if(!d)return null;
+  return {type:"day",date:d.date,checks:d.checks||{},weight:d.weight,waist:d.waist,note:d.note||"",plan:d.plan||"",workout:d.workout||[]};
+}
+function flush(date){
+  var key=keyOf(date),v=edits[key],body=payload(date);
+  if(!body)return;
+  chain[key]=(chain[key]||Promise.resolve()).then(function(){
+    if(state.mode==="db"){return dbRef.collection("data/users/"+uid).doc(key).set(body)}
+    saveLocal();
+  }).then(function(){
+    if(edits[key]===v)delete dirty[key];
+  }).catch(function(){
+    state.warn="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง";
+    renderBanner();
+  });
+}
+function saveLocal(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify({days:state.days,profile:state.profile}))}catch(e){}
+}
+function loadLocal(){
+  try{var raw=localStorage.getItem(LS_KEY);if(raw){var o=JSON.parse(raw);state.days=o.days||{};state.profile=o.profile||state.profile}}catch(e){}
+}
+function applySnapshot(snap){
+  if(snap.metadata&&snap.metadata.fromCache&&!state.loaded)return;
+  var days={},prof=state.profile;
+  snap.docs.forEach(function(s){
+    if(!s.exists)return;
+    var id=s.id,d=s.data();
+    if(d)d=JSON.parse(JSON.stringify(d)); /* snapshot data is frozen: work on a copy */
+    if(id==="profile"){if(!dirty.profile&&d&&typeof d.goal==="number")prof={goal:d.goal};return}
+    if(id.indexOf("d-")===0&&d){days[id.slice(2)]={date:d.date||id.slice(2),checks:d.checks||{},weight:d.weight==null?null:d.weight,waist:d.waist==null?null:d.waist,note:d.note||"",plan:d.plan||"",workout:d.workout||[]}}
+  });
+  Object.keys(state.days).forEach(function(date){if(dirty["d-"+date])days[date]=state.days[date]});
+  state.days=days;state.profile=prof;
+  if(!state.loaded){state.loaded=true;state.slow=false}
+  safeRender();
+}
+async function init(){
+  var slowT=setTimeout(function(){if(!state.loaded){state.slow=true;renderBanner()}},10000);
+  var api=window.claude&&window.claude.use;
+  var db=null,user=null;
+  if(api){
+    try{db=await window.claude.use("db");user=await window.claude.use("user");uid=user?await user.id():null}catch(e){db=null}
+  }
+  if(db&&uid){
+    state.mode="db";dbRef=db;
+    renderBanner();
+    db.collection("data/users/"+uid).limit(1000).onSnapshot(function(snap){clearTimeout(slowT);applySnapshot(snap)},function(){state.warn="เชื่อมต่อฐานข้อมูลไม่ได้";renderBanner()});
+  }else{
+    clearTimeout(slowT);
+    state.mode="local";loadLocal();state.loaded=true;
+    render();
+  }
+}
+
+/* ---------- derived stats ---------- */
+function sortedDates(){return Object.keys(state.days).sort()}
+function weightPoints(){
+  return sortedDates().filter(function(d){return state.days[d].weight!=null}).map(function(d){return {date:d,t:dayNum(d),w:state.days[d].weight}});
+}
+function avgAt(points,i){
+  var t=points[i].t,s=0,n=0;
+  for(var j=0;j<=i;j++){if(points[j].t>t-7){s+=points[j].w;n++}}
+  return s/n;
+}
+function windowAvg(points,fromT,toT){
+  var s=0,n=0;points.forEach(function(p){if(p.t>=fromT&&p.t<=toT){s+=p.w;n++}});return n?s/n:null;
+}
+function streak(){
+  var d=today();if(!passed(d))d=addDays(d,-1);
+  var n=0;while(passed(d)){n++;d=addDays(d,-1);if(n>2000)break}
+  return n;
+}
+function lastWeekPassed(){var n=0,d=today();for(var i=0;i<7;i++){if(passed(addDays(d,-i)))n++}return n}
+
+/* ---------- render ---------- */
+function editing(){
+  var a=document.activeElement;
+  return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&el("#main").contains(a)&&a.type!=="checkbox";
+}
+function safeRender(){if(editing()){needsRender=true;return}render()}
+document.addEventListener("focusout",function(){setTimeout(function(){if(needsRender&&!editing()){needsRender=false;render()}},50)});
+
+function render(){
+  renderTop();renderTabs();renderBanner(true);
+  var m=el("#main");
+  var bn=el("#banner");
+  m.textContent="";
+  m.append(h("div",{id:"banner"}));
+  renderBanner();
+  if(state.tab==="today")m.append(viewToday());
+  else if(state.tab==="work")m.append(viewWork());
+  else m.append(viewProgress());
+}
+function renderBanner(skipMain){
+  var b=el("#banner");if(!b||skipMain===true)return;
+  b.textContent="";b.className="";
+  var msg=null,cls="banner";
+  if(state.warn){msg=state.warn;cls="banner warn"}
+  else if(state.mode==="pending"||(!state.loaded&&state.mode==="db")){msg=state.slow?"ยังเชื่อมต่อไม่ได้ ลองเช็กอินเทอร์เน็ตแล้วรอสักครู่":"กำลังโหลดข้อมูล…";cls=state.slow?"banner warn":"banner"}
+  else if(state.mode==="local"){msg="ข้อมูลเก็บในเครื่องนี้เท่านั้น (ล้างข้อมูลเบราว์เซอร์แล้วจะหาย ใช้ปุ่มส่งออกในแท็บความคืบหน้าเพื่อสำรองไว้)";cls="banner"}
+  if(msg){b.className=cls;b.textContent=msg}
+}
+function renderTop(){
+  var t=el("#topbar");t.textContent="";
+  var isToday=state.date===today();
+  t.append(
+    h("button",{class:"icon-btn","aria-label":"วันก่อนหน้า",onclick:function(){go(-1)}},"‹"),
+    h("div",{class:"date"},fmtDate(state.date),h("small",{},isToday?"วันนี้":state.date))
+  );
+  if(!isToday)t.append(h("button",{class:"pill",onclick:function(){state.date=today();render()}},"วันนี้"));
+  t.append(h("button",{class:"icon-btn","aria-label":"วันถัดไป",onclick:function(){go(1)}},"›"));
+}
+function go(n){state.date=addDays(state.date,n);render()}
+function renderTabs(){
+  var t=el("#tabs");t.textContent="";
+  [["today","✅","วันนี้"],["work","🏋️","ซ้อม"],["prog","📈","ความคืบหน้า"]].forEach(function(x){
+    t.append(h("button",{role:"tab","aria-selected":state.tab===x[0]?"true":"false",onclick:function(){state.tab=x[0];render();window.scrollTo(0,0)}},h("span",{},x[1]),x[2]));
+  });
+}
+
+/* ----- today ----- */
+function viewToday(){
+  var date=state.date,d=getDay(date)||{checks:{},note:""},frag=document.createDocumentFragment();
+  var scoreN=h("span",{id:"scoreN"});
+  var ring=h("div",{class:"ring"},scoreN);
+  var stT=h("b",{id:"scoreT"}),stS=h("p",{id:"scoreS"});
+  frag.append(h("section",{class:"card"},h("div",{class:"score"},ring,h("div",{},stT,stS))));
+  var plan0=(getDay(date)||{}).plan||"",pp0=planProgress(date,plan0);
+  var sugT=SUGGEST[parse(date).getDay()];
+  frag.append(h("section",{class:"card planbox"},h("h2",{},"ซ้อมวันนี้"),
+    h("div",{class:"pl"},h("b",{},plan0||("แนะนำ: "+sugT)),
+      h("span",{class:"hint"},plan0?(pp0.total?pp0.done+"/"+pp0.total+" เซต · "+pp0.count+" ท่า":(PROGRAMS[plan0]?PROGRAMS[plan0].note:"")):(PROGRAMS[sugT]?PROGRAMS[sugT].note:""))),
+    h("button",{class:"btn sec",onclick:function(){state.tab="work";render();window.scrollTo(0,0)}},plan0?"ไปหน้าซ้อม":"เลือกโปรแกรม")));
+  function paintScore(){
+    var s=score(getDay(date)),ok=s>=PASS;
+    ring.style.setProperty("--p",Math.round(s/CHECKS.length*100));
+    scoreN.textContent=s+"/"+CHECKS.length;
+    stT.textContent=ok?"ผ่านวันนี้ ✔":"ยังไม่ผ่าน (ต้อง "+PASS+" จาก "+CHECKS.length+")";
+    stS.textContent="สตรีค "+streak()+" วัน · 7 วันล่าสุดผ่าน "+lastWeekPassed()+"/7";
+  }
+  var list=h("section",{class:"card"},h("h2",{},"เช็กลิสต์"));
+  CHECKS.forEach(function(c){
+    var cb=h("input",{type:"checkbox",id:"c-"+c.k,disabled:!canEdit()});
+    cb.checked=!!(d.checks&&d.checks[c.k]);
+    cb.addEventListener("change",function(){
+      var x=ensureDay(date);x.checks[c.k]=cb.checked;touch(date);paintScore();
+    });
+    list.append(h("label",{class:"chk"},cb,h("div",{},h("div",{class:"t"},c.t),h("div",{class:"s"},c.s))));
+  });
+  frag.append(list);
+  paintScore();
+
+  function numField(id,label,key,step,ph){
+    var inp=h("input",{type:"number",inputmode:"decimal",step:step,id:id,placeholder:ph,disabled:!canEdit()});
+    if(d[key]!=null)inp.value=d[key];
+    inp.addEventListener("input",function(){var x=ensureDay(date);x[key]=num(inp.value);touch(date)});
+    return h("label",{class:"f"},label,inp);
+  }
+  var note=h("textarea",{id:"note",placeholder:"เช่น วันนี้กินอะไรพลาด / รู้สึกอย่างไร",disabled:!canEdit()});
+  note.value=d.note||"";
+  note.addEventListener("input",function(){var x=ensureDay(date);x.note=note.value;touch(date)});
+  frag.append(
+    h("section",{class:"card"},h("h2",{},"ตัวเลขร่างกาย (ตอนเช้า หลังเข้าห้องน้ำ)"),
+      h("div",{class:"row"},numField("w","น้ำหนัก (กก.)","weight","0.1","0.0"),numField("wa","รอบเอว (นิ้ว)","waist","0.1","0.0")),
+      h("p",{class:"hint"},"ดูแนวโน้มเฉลี่ย 7 วัน อย่าตัดสินจากตัวเลขรายวัน")),
+    h("section",{class:"card"},h("h2",{},"บันทึกสั้นๆ"),note)
+  );
+  return frag;
+}
+
+/* ----- workout ----- */
+function lastSession(ex,before){
+  var key=ex.trim().toLowerCase();if(!key)return null;
+  var ds=sortedDates().filter(function(x){return x<before}).reverse();
+  for(var i=0;i<ds.length;i++){
+    var w=state.days[ds[i]].workout||[];
+    for(var j=0;j<w.length;j++){if(w[j].ex.trim().toLowerCase()===key&&w[j].sets&&w[j].sets.length)return {date:ds[i],sets:w[j].sets}}
+  }
+  return null;
+}
+function allExercises(){
+  var seen={},out=[];
+  function add(x){var k=x.toLowerCase();if(!seen[k]){seen[k]=1;out.push(x)}}
+  Object.keys(PROGRAMS).forEach(function(p){PROGRAMS[p].ex.forEach(function(e){add(e.n)})});
+  COMMON.forEach(add);
+  sortedDates().forEach(function(d){(state.days[d].workout||[]).forEach(function(e){add(e.ex)})});
+  return out;
+}
+function specOf(name){
+  var k=name.trim().toLowerCase(),f=null;
+  Object.keys(PROGRAMS).forEach(function(p){PROGRAMS[p].ex.forEach(function(e){if(!f&&e.n.toLowerCase()===k)f=e})});
+  return f;
+}
+function kindOf(name){var s=specOf(name);return s&&s.kind?s.kind:"reps"}
+function fmtSet(s,kind){return kind==="min"?s.r+" นาที":kind==="sec"?s.r+" วิ":s.w+" × "+s.r}
+function targetText(sp){return sp.tg?sp.tg:sp.s+" × "+sp.lo+"-"+sp.hi}
+function entryOf(date,name){
+  var w=(getDay(date)||{}).workout||[],k=name.toLowerCase(),f=null;
+  w.forEach(function(e){if(e.ex.toLowerCase()===k)f=e});return f;
+}
+function planSpecs(plan){return (PROGRAMS[plan]&&PROGRAMS[plan].ex)||[]}
+function planProgress(date,plan){
+  var specs=planSpecs(plan),done=0,total=0;
+  specs.forEach(function(sp){total+=sp.s;var e=entryOf(date,sp.n);done+=Math.min(sp.s,e?e.sets.length:0)});
+  return {done:done,total:total,count:specs.length};
+}
+
+function exCard(date,sp,onChange){
+  var kind=sp.kind||kindOf(sp.n),name=sp.n,extra=!sp.s;
+  var card=h("section",{class:"card exc"});
+  var badge=h("span",{class:"badge"});
+  var tgt=h("div",{class:"tg"});
+  var hint=h("div",{class:"hint"});
+  var chips=h("div",{class:"chips"});
+  var last=lastSession(name,date);
+  var cur=entryOf(date,name);
+  var pre=cur&&cur.sets.length?cur.sets[cur.sets.length-1]:(last?last.sets[last.sets.length-1]:null);
+  var wt=kind==="reps"?h("input",{type:"number",inputmode:"decimal",step:"0.5","aria-label":"น้ำหนัก กก. "+name,placeholder:"กก.",disabled:!canEdit()}):null;
+  var rp=h("input",{type:"number",inputmode:"numeric",step:"1","aria-label":(kind==="min"?"นาที ":kind==="sec"?"วินาที ":"จำนวนครั้ง ")+name,placeholder:kind==="min"?"นาที":kind==="sec"?"วินาที":"ครั้ง",disabled:!canEdit()});
+  if(pre){if(wt)wt.value=pre.w;rp.value=pre.r}
+  var add=h("button",{class:"addset",disabled:!canEdit(),"aria-label":"เพิ่มเซต "+name,onclick:function(){
+    var w=wt?num(wt.value):0,r=num(rp.value);
+    if(wt&&w==null){wt.focus();return}
+    if(r==null||r<=0){rp.focus();return}
+    var x=ensureDay(date),e=entryOf(date,name);
+    if(!e){e={ex:name,sets:[]};x.workout.push(e)}
+    e.sets.push({w:w,r:Math.round(r)});
+    touch(date);paint();onChange();
+  }},"+ เซต");
+  var form=h("div",{class:"setform"+(wt?"":" one")},wt,rp,add);
+  function paint(){
+    var e=entryOf(date,name),n=e?e.sets.length:0;
+    badge.textContent=extra?n+" เซต":n+"/"+sp.s;
+    badge.className="badge"+(!extra&&n>=sp.s?" done":"");
+    card.classList.toggle("done",!extra&&n>=sp.s);
+    chips.textContent="";
+    (e?e.sets:[]).forEach(function(s,si){
+      chips.append(h("span",{class:"chip"},fmtSet(s,kind),
+        h("button",{"aria-label":"ลบเซต "+(si+1)+" ของ "+name,disabled:!canEdit(),onclick:function(){
+          var x=ensureDay(date),en=entryOf(date,name);
+          en.sets.splice(si,1);
+          if(!en.sets.length&&extra)x.workout.splice(x.workout.indexOf(en),1);
+          touch(date);
+          if(!en.sets.length&&extra){card.remove()}else paint();
+          onChange();
+        }},"✕")));
+    });
+    var msg="";
+    if(last){
+      msg="ครั้งก่อน ("+fmtShort(last.date)+"): "+last.sets.map(function(s){return fmtSet(s,kind)}).join(", ");
+      if(kind==="reps"&&sp.hi&&last.sets.length>=sp.s&&last.sets.every(function(s){return s.r>=sp.hi}))msg+=" → ครบ "+sp.hi+" ครั้งทุกเซต ลองเพิ่มน้ำหนักอีก 2.5 กก.";
+    }else if(kind==="reps")msg="ยังไม่เคยบันทึกท่านี้ เริ่มเบาๆ ให้เหลือแรง 2-3 ครั้ง";
+    hint.textContent=msg;
+  }
+  tgt.textContent=extra?"ท่าเสริม":"เป้าหมาย "+targetText(sp);
+  card.append(h("div",{class:"exh"},h("b",{},name),badge),tgt,hint,chips,form);
+  paint();
+  return card;
+}
+
+function viewWork(){
+  var date=state.date,d=getDay(date)||{workout:[],plan:""},frag=document.createDocumentFragment();
+  var dow=parse(date).getDay(),sug=SUGGEST[dow];
+
+  var sel=h("select",{id:"plan","aria-label":"โปรแกรมวันนี้",disabled:!canEdit()});
+  PLANS.forEach(function(p){sel.append(h("option",{value:p},p||"— เลือกโปรแกรม —"))});
+  sel.value=d.plan||"";
+  sel.addEventListener("change",function(){var x=ensureDay(date);x.plan=sel.value;touch(date);render()});
+  var head=h("section",{class:"card"},h("h2",{},"โปรแกรมวันนี้"),sel);
+  var plan=d.plan||"";
+  if(!plan){
+    head.append(h("p",{class:"hint"},"แนะนำสำหรับวัน"+parse(date).toLocaleDateString("th-TH",{weekday:"long"})+": "+sug),
+      h("div",{style:"margin-top:10px"},h("button",{class:"btn",disabled:!canEdit(),onclick:function(){var x=ensureDay(date);x.plan=sug;touch(date);render()}},"เริ่ม "+sug)));
+  }else{
+    head.append(h("p",{class:"hint"},PROGRAMS[plan]?PROGRAMS[plan].note:""));
+  }
+  var sum=h("div",{class:"sum"});head.append(sum);
+  frag.append(head);
+
+  function paintSum(){
+    var pp=planProgress(date,plan),w=(getDay(date)||{}).workout||[],vol=0,n=0;
+    w.forEach(function(e){var k=kindOf(e.ex);e.sets.forEach(function(s){n++;if(k==="reps")vol+=s.w*s.r})});
+    sum.textContent="";
+    if(!plan)return;
+    if(pp.total){
+      var pct=Math.round(pp.done/pp.total*100);
+      sum.append(h("div",{class:"bar",role:"progressbar","aria-valuenow":pct,"aria-valuemin":0,"aria-valuemax":100},h("i",{style:"width:"+pct+"%"})),
+        h("p",{class:"hint"},"ทำแล้ว "+pp.done+"/"+pp.total+" เซต · "+n+" เซตทั้งหมด · ปริมาณ "+Math.round(vol).toLocaleString("th-TH")+" กก."+(pct>=100?" 🔥 ครบโปรแกรม":"")));
+    }else if(n){sum.append(h("p",{class:"hint"},n+" เซต · ปริมาณ "+Math.round(vol).toLocaleString("th-TH")+" กก."))}
+  }
+
+  if(plan&&PROGRAMS[plan]&&PROGRAMS[plan].ex.length){
+    frag.append(h("div",{class:"warm"},"อุ่นเครื่อง 5-8 นาที (เดินชัน/จักรยาน) แล้วทำเซตเบาของท่าแรก 1 เซตก่อนเริ่มจริง"));
+  }
+  planSpecs(plan).forEach(function(sp){frag.append(exCard(date,sp,paintSum))});
+
+  // extras: logged exercises that are not part of the chosen program
+  var inPlan={};planSpecs(plan).forEach(function(sp){inPlan[sp.n.toLowerCase()]=1});
+  ((d.workout)||[]).forEach(function(e){if(!inPlan[e.ex.toLowerCase()])frag.append(exCard(date,{n:e.ex},paintSum))});
+
+  var dl=h("datalist",{id:"exlist"});allExercises().forEach(function(x){dl.append(h("option",{value:x}))});
+  var ex=h("input",{type:"text",id:"ex",list:"exlist",placeholder:"พิมพ์ชื่อท่า เช่น Squat",autocomplete:"off",disabled:!canEdit()});
+  frag.append(h("section",{class:"card"},h("h2",{},"เพิ่มท่าเสริม"),
+    h("label",{class:"f"},"ชื่อท่า",ex),dl,
+    h("div",{style:"margin-top:12px"},h("button",{class:"btn sec",disabled:!canEdit(),onclick:function(){
+      var name=ex.value.trim();if(!name){ex.focus();return}
+      if(!entryOf(date,name)){var x=ensureDay(date);x.workout.push({ex:name,sets:[]});touch(date)}
+      render();
+    }},"+ เพิ่มท่า"))));
+  paintSum();
+  return frag;
+}
+
+/* ----- progress ----- */
+function svgEl(name,attrs,text){
+  var e=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for(var k in attrs)e.setAttribute(k,attrs[k]);
+  if(text!=null)e.textContent=text;
+  return e;
+}
+function chart(points,goal){
+  var W=340,H=210,L=38,R=10,T=12,B=26;
+  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"กราฟน้ำหนัก"});
+  var ws=points.map(function(p){return p.w}).concat([goal]);
+  var lo=Math.floor(Math.min.apply(null,ws)-1),hi=Math.ceil(Math.max.apply(null,ws)+1);
+  var t0=points[0].t,t1=points[points.length-1].t,span=Math.max(t1-t0,1);
+  function X(t){return L+(t-t0)/span*(W-L-R)}
+  function Y(w){return T+(hi-w)/(hi-lo)*(H-T-B)}
+  var step=Math.max(1,Math.ceil((hi-lo)/4));
+  for(var v=Math.ceil(lo/step)*step;v<=hi;v+=step){
+    svg.append(svgEl("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--line)","stroke-width":1}));
+    svg.append(svgEl("text",{x:L-6,y:Y(v)+3,"text-anchor":"end"},v));
+  }
+  svg.append(svgEl("line",{x1:L,x2:W-R,y1:Y(goal),y2:Y(goal),stroke:"var(--warn)","stroke-width":1.5,"stroke-dasharray":"5 4"}));
+  svg.append(svgEl("text",{x:W-R,y:Y(goal)-4,"text-anchor":"end"},"เป้า "+goal));
+  points.forEach(function(p){svg.append(svgEl("circle",{cx:X(p.t),cy:Y(p.w),r:3,fill:"var(--mute)",opacity:.55}))});
+  var path=points.map(function(p,i){return (i?"L":"M")+X(p.t).toFixed(1)+" "+Y(avgAt(points,i)).toFixed(1)}).join(" ");
+  svg.append(svgEl("path",{d:path,fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  svg.append(svgEl("text",{x:L,y:H-6,"text-anchor":"start"},fmtShort(points[0].date)));
+  svg.append(svgEl("text",{x:W-R,y:H-6,"text-anchor":"end"},fmtShort(points[points.length-1].date)));
+  return svg;
+}
+function viewProgress(){
+  var frag=document.createDocumentFragment();
+  var pts=weightPoints(),goal=state.profile.goal;
+  var tiles=h("div",{class:"tiles"});
+  var sec=h("section",{class:"card"},h("h2",{},"น้ำหนัก"));
+  if(pts.length){
+    var last=pts[pts.length-1],cur=windowAvg(pts,last.t-6,last.t);
+    var start=pts[0].w,prev=windowAvg(pts,last.t-13,last.t-7);
+    var rate=prev!=null?cur-prev:null;
+    var pct=start>goal?Math.max(0,Math.min(100,(start-cur)/(start-goal)*100)):0;
+    tiles.append(
+      tile("เฉลี่ย 7 วัน",r1(cur),"กก."),
+      tile("เหลืออีก",Math.max(0,r1(cur-goal)),"กก."),
+      tile("ลดแล้ว",r1(start-cur),"กก."),
+      tile("ต่อสัปดาห์",rate==null?"–":(rate>0?"+":"")+r1(rate),rate==null?"":"กก.")
+    );
+    sec.append(tiles,h("div",{class:"bar",role:"progressbar","aria-valuenow":Math.round(pct),"aria-valuemin":0,"aria-valuemax":100},h("i",{style:"width:"+pct+"%"})),
+      h("p",{class:"hint"},"ความคืบหน้าสู่เป้า "+Math.round(pct)+"% · เริ่มที่ "+start+" กก."));
+    if(pts.length>=2)sec.append(chart(pts,goal));
+    else sec.append(h("p",{class:"hint"},"ใส่น้ำหนักอย่างน้อย 2 วัน เพื่อดูกราฟ"));
+    var ws=sortedDates().filter(function(d){return state.days[d].waist!=null});
+    if(ws.length){
+      var wf=state.days[ws[0]].waist,wl=state.days[ws[ws.length-1]].waist;
+      sec.append(h("p",{class:"hint"},"รอบเอวล่าสุด "+wl+" นิ้ว ("+(wl-wf<=0?"":"+")+r1(wl-wf)+" จากครั้งแรก "+wf+")"));
+    }
+    sec.append(h("p",{class:"hint"},"เส้นเขียว = ค่าเฉลี่ย 7 วัน · จุดเทา = น้ำหนักรายวัน"));
+  }else{
+    sec.append(h("div",{class:"bar",role:"progressbar","aria-valuenow":0,"aria-valuemin":0,"aria-valuemax":100},h("i",{style:"width:0%"})),
+      h("p",{class:"hint"},"ความคืบหน้าสู่เป้า 0% · ยังไม่มีข้อมูลน้ำหนัก ใส่ที่แท็บ “วันนี้”"));
+  }
+  frag.append(sec);
+
+  var grid=h("div",{class:"grid14"}),tdy=today();
+  for(var i=13;i>=0;i--){
+    var ds=addDays(tdy,-i),s=score(state.days[ds]);
+    var c=s>=PASS?"s3":s>=3?"s2":s>=1?"s1":"";
+    grid.append(h("div",{class:"cell "+c+(i===0?" now":""),title:ds},""+parse(ds).getDate()));
+  }
+  frag.append(h("section",{class:"card"},h("h2",{},"14 วันล่าสุด"),grid,
+    h("p",{class:"hint"},"เขียวเข้ม = ผ่าน (≥"+PASS+"/6) · เขียวอ่อน 3-4 · เหลือง 1-2 · เทา ไม่ได้ทำ"),
+    h("p",{class:"hint"},"สตรีคปัจจุบัน "+streak()+" วัน")));
+
+  var gi=h("input",{type:"number",inputmode:"decimal",step:"0.5",id:"goal",disabled:!canEdit()});
+  gi.value=goal;
+  gi.addEventListener("input",function(){var v=num(gi.value);if(v&&v>30&&v<300){state.profile.goal=v;touch("profile")}});
+  frag.append(h("section",{class:"card"},h("h2",{},"ตั้งค่า"),
+    h("label",{class:"f"},"น้ำหนักเป้าหมาย (กก.)",gi),
+    h("div",{style:"margin-top:12px"},h("button",{class:"btn sec",onclick:showExport},"ส่งออกข้อมูลให้เทรนเนอร์"))));
+  return frag;
+}
+function tile(label,val,unit){return h("div",{class:"tile"},h("small",{},label),h("b",{},""+val),unit?h("em",{},unit):null)}
+
+/* ----- export ----- */
+function exportText(){
+  var lines=["# Fit Tracker export "+today()+" | goal "+state.profile.goal+" kg","# date | checks | weight | waist(in) | plan | workout | note"];
+  sortedDates().forEach(function(d){
+    var x=state.days[d];
+    var wk=(x.workout||[]).map(function(e){return e.ex+": "+e.sets.map(function(s){return s.w+"x"+s.r}).join(",")}).join("; ");
+    lines.push([d,score(x)+"/6",x.weight==null?"":x.weight,x.waist==null?"":x.waist,x.plan||"",wk,(x.note||"").replace(/\s+/g," ")].join(" | "));
+  });
+  return lines.join("\n");
+}
+function showExport(){
+  var ta=h("textarea",{readonly:true,"aria-label":"ข้อมูลที่ส่งออก"});ta.value=exportText();
+  var msg=h("p",{class:"hint"},"กดคัดลอก แล้ววางในแชทกับเทรนเนอร์");
+  var m=el("#modal");
+  function close(){m.textContent=""}
+  m.append(h("div",{class:"modal",onclick:function(e){if(e.target.classList.contains("modal"))close()}},
+    h("div",{class:"box",role:"dialog","aria-modal":"true","aria-label":"ส่งออกข้อมูล"},ta,msg,
+      h("button",{class:"btn",onclick:function(){
+        ta.focus();ta.select();
+        var ok=false;
+        try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){msg.textContent="คัดลอกแล้ว ✔"},function(){msg.textContent="คัดลอกอัตโนมัติไม่ได้ เลือกข้อความแล้วกดคัดลอกเอง"});ok=true}}catch(e){}
+        if(!ok)msg.textContent="เลือกข้อความแล้วกดคัดลอกเอง";
+      }},"คัดลอก"),
+      h("button",{class:"btn sec",onclick:close},"ปิด"))));
+  setTimeout(function(){ta.focus();ta.select()},0);
+}
+
+/* ---------- boot ---------- */
+document.addEventListener("visibilitychange",function(){if(document.hidden)flushAll()});
+window.addEventListener("pagehide",flushAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")el("#modal").textContent=""});
+render();
+init();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
+})();
+</script>
+</body>
+</html>
