@@ -11,6 +11,7 @@ W=build; rm -rf $W; mkdir -p $W/classes $W/dex dist native/assets
 
 # bundle the web app (no service worker needed inside the app)
 for f in index.html manifest.webmanifest icon-192.png icon-512.png; do cp "../$f" native/assets/; done
+[ -n "${INDEX_SRC:-}" ] && cp "$INDEX_SRC" native/assets/index.html   # testing: bundle a different page version
 
 "$BT/aapt2.exe" compile --dir native/res -o $W/res.zip
 "$BT/aapt2.exe" link -o $W/base.apk -I "$JAR" --manifest native/AndroidManifest.xml \
